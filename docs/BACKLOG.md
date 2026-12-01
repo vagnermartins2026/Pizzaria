@@ -32,6 +32,7 @@ Site de vendas (prévia): https://pizzalia.pages.dev. Banco: Supabase `tsidqofld
 | 24 | E · Barra do celular com Início, Pedidos e Cardápio (Vendas e Estoque de reserva) e busca rápida (Ctrl+K) que acha sabores e itens e oferece "Novo pedido (balcão ou telefone)" | PR #15; tela 3254/3254; 7 testes falham no antigo; conferido no código publicado (o login de teste no ar foi barrado pelo controle de permissões da sessão) |
 | 25 | J (1ª parte) · Link de pedidos pede o cardápio no primeiro instante: no 4G lento o pedido do cardápio saía aos 5,8 s e agora sai em 1,2–1,5 s; cardápio na tela em 5,0–5,7 s (antes 6,3–7,0 s no mesmo teste) | PR #16; tela 3260/3260; medido no ar, sem erro na página |
 | 26 | J2 · Link de pedidos baixa só o que usa: no build, de 61 arquivos/895 kB para 42/481 kB; no ar, 4G lento: cardápio na tela em 3,3–3,9 s (eram 6,3–7,0 s antes do J). Corrigido na conferência cega: navegar do sistema para /pedir sem recarregar derrubaria a tela | PR #17; tela 3268/3268; pedido nº 4 feito pela tela do celular no ar (depois cancelado); tela de entrar sem erro |
+| 28 | Nome novo: **Pede Pizza**, slogan "Pediu, pagou, tá no forno" (dono, 01/12/2026), na tela de entrar, título da aba, ícone do celular, página sem conexão e nos textos das funções do servidor (17 republicadas) | PR #19; tela 3262/3262; teste novo falha no antigo (4/4) e passa no novo; no ar: título "Pede Pizza — Gestão para pizzarias" e slogan no pacote |
 | 27 | Regra de ouro ao contrário (achado da MayFlower): registro na Saúde e tratador de falhas já na partida, fora do link de pedidos (numa aba antiga depois de publicar, o registro se perdia) | PR #18; tela 3268/3268; teste falha sem a correção; no ar `mwm8pm9r` (/pedir sem a Saúde, /login com ela, sem erros) |
 | 18 | M07 · CRM publicado: 254 clientes para chamar hoje, link de pedidos nas mensagens, 492 autorizações | PR #9; gabarito 466/218 idêntico |
 
@@ -66,7 +67,9 @@ Site de vendas (prévia): https://pizzalia.pages.dev. Banco: Supabase `tsidqofld
 ## 🙋 Depende do dono
 | # | Item | Por quê | Recomendação |
 |---|---|---|---|
-| D1 | Registrar pizzalia.com.br e pizzalia.app | o nome pode ser registrado por outra pessoa | registrar hoje |
+| D1 | ~~Registrar pizzalia.com.br~~ → nome mudou para Pede Pizza; **pedepizzaapp.com.br comprado** (01/12/2026) | — | feito pelo dono |
+| DOM | Ligar pedepizzaapp.com.br ao site (Lovable → Domínios; DNS no registro.br) | hoje o site só abre em pizzalia.lovable.app | o dono liga no painel; depois o Claude ajusta a entrada (Auth) e os endereços das funções e confere |
+| D3b | Instagram @pedepizza (ou parecido) e INPI do nome novo | marca | pesquisar e criar |
 | 2FA | Ativar o código no seu login | sem isso o roteiro não libera o painel Contera | 5 minutos, passo a passo enviado |
 | MP | Conta e chaves do Mercado Pago | cobrar a mensalidade e o Pix online (para ligar o Pix de uma pizzaria: as chaves dela nos segredos do servidor, `PEDIDO_LINK_<ID DA LOJA>_MP_ACCESS_TOKEN` e `_MP_WEBHOOK_SECRET`, e o aviso do Mercado Pago apontando para a função `pedido-link-aviso`) | quando for vender (a conciliação está pausada até lá) |
 | R2 | Cópia do backup fora do Supabase (Cloudflare R2) | segurança se o Supabase falhar | AUTORIZADO em 13/11 ("PODE CRIAR O R2"), mas TRAVADO: a chave da Cloudflare desta sessão não tem permissão de R2 nem de criar chaves (Authentication error / Unauthorized). Falta o dono ampliar a permissão (opção A) ou criar o bucket e a chave no painel (opção B) |
