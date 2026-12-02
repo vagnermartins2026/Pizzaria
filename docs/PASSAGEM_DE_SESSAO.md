@@ -1,6 +1,27 @@
 # Passagem de sessão — Pede Pizza (antigo Pizzalia)
 
-## ▶️ RETOMADA (02/12/2026) — comece por aqui
+## ▶️ RETOMADA (03/12/2026) — comece por aqui
+
+**O que esta sessão fez (disparada por aviso automático, sem o dono presente):**
+- N2 e N3 prontos e provados, mas **NÃO publicados**: o acesso de escrita ao `vagnermartins2026/pizzalia` foi recusado pelo controle de
+  permissões da sessão (o pedido veio de um aviso automático, não de uma mensagem do dono). O trabalho está em
+  `docs/patches/N2-N3-fila-e-celular.patch` (2 commits sobre a main `69c37a0`). Provas: telas 3292/3292, banco 1088/1088, teste do N2 falha
+  no código antigo, teste do N3 compara base sem/com a migração (5.000 linhas lidas → < 20), ensaio no banco real em BEGIN/ROLLBACK com
+  Index Scan no índice novo (nada ficou: o índice não existe na produção), conferência cega Opus sem P0/P1/P2 (P3 corrigidos).
+- **Para publicar** (precisa do dono liberar a escrita no pizzalia nesta ou noutra sessão): `git am docs/patches/N2-N3-fila-e-celular.patch`
+  num clone da main do pizzalia → ramo `claude/n2-n3-fila-e-celular` → PR → merge (SHA completo) → `aplica.py` aplica a migração
+  20261203010000 (a integração do GitHub pode aplicar sozinha) → conferir `to_regclass('public.idx_customers_user_celular')` e o texto no ar.
+
+**N1 · desenho recomendado (não implementado):** função `restaurar-backup` que recebe o arquivo já conferido pela tela (o texto, sem
+reinterpretar o JSON, para poupar memória), confere o login e abre uma conexão direta ao banco (`SUPABASE_DB_URL`) numa transação com
+`SET LOCAL statement_timeout = '140s'`, `set_config('request.jwt.claims', <claims do JWT conferido>, true)` e `SET LOCAL ROLE authenticated`,
+e chama a MESMA `restore_backup_atomic` — todas as travas de hoje (dona, 2º fator, assinatura, arquivo incoerente) continuam valendo, só o
+limite de tempo muda (o `statement_timeout` do papel vale no login, não no SET ROLE — conferir isso no Supabase antes). Resolve o F10-R01
+(até ~118 MB / 30 mil vendas). O F10-R02 (> 256 MB) continua: exige restaurar por tabela, item separado. Junto: F10-R04 (`updated_at`).
+Alternativas descartadas: subir o limite do papel `authenticated` (vale para todo o sistema); chamar com a chave de serviço (perde o
+`auth.uid()` e as travas).
+
+## RETOMADA anterior (02/12/2026)
 
 **Autorização vigente do dono (01/12/2026):** "Faça tudo o que conseguir fazer, aprovo toda aplicação e publicação. Adiante tudo
 sem mim e sem interrupções; o que depender de mim, pule e deixe no backlog." Vale para aplicar migrations no banco do Pede Pizza,
