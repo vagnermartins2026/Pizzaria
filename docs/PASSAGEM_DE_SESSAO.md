@@ -1,19 +1,44 @@
 # Passagem de sessão — Pede Pizza (antigo Pizzalia)
 
-## ▶️ RETOMADA (18/11/2026, 13h UTC) — comece por aqui
+## ▶️ RETOMADA (02/12/2026) — comece por aqui
 
-**Estado:** sistema no ar em https://pizzalia.lovable.app (build `mwm4syrh`, main do `vagnermartins2026/pizzalia` = `2347f961`, PR #17).
-Banco `tsidqofldtkkgexbmtor` com 193 migrations. Nesta sessão entraram e foram conferidos no ar: H (Pix no link, PR #13), I (módulos no
-backup, PR #14), E (atalhos, PR #15) J 1ª parte (cardápio cedo, PR #16) e J2 (página pública enxuta, PR #17) — itens 22–26 do `docs/BACKLOG.md`. Nada em execução.
+**Autorização vigente do dono (01/12/2026):** "Faça tudo o que conseguir fazer, aprovo toda aplicação e publicação. Adiante tudo
+sem mim e sem interrupções; o que depender de mim, pule e deixe no backlog." Vale para aplicar migrations no banco do Pede Pizza,
+publicar funções e o site (Lovable `deploy_project`) e o site de vendas (Cloudflare). NÃO vale para mexer na MayFlower.
 
-**O que ainda dá para fazer sem o dono:** nada pendente. O resto do backlog depende do dono (seção 🙋).
+**Nome:** o produto agora é **Pede Pizza** · slogan "Pediu, pagou, tá no forno" · domínio `pedepizzaapp.com.br` (comprado, ainda não ligado).
+Desenho recomendado: site de vendas em `pedepizzaapp.com.br` (Cloudflare Pages, projeto `pizzalia`, ramo `claude/sweet-faraday-9fvbeh` do
+repositório Pizzaria, pasta `site/`) e sistema em `app.pedepizzaapp.com.br` (Lovable).
 
-**Avisos para a próxima sessão:**
-- O controle de permissões automático barra ações que vêm só da mensagem de retomada: anexar repositórios (add_repo), aplicar migration no
-  banco real e gerar login de teste. Peça ao dono, na conversa, "pode anexar" e "pode aplicar no banco e publicar" logo no início.
-- O Postgres local vem sem senha: `su postgres -c "psql -qc \"ALTER USER postgres PASSWORD 'postgres'\""` antes da bateria.
-- Merge: copie o SHA completo de `git rev-parse HEAD` (nesta sessão, um SHA digitado de memória deu 409 de novo).
-- Sabotagens: rode só as suítes do módulo (`MF_SQL_TEST_SABOTAGE=... npx vitest run <arquivo>`); a suíte inteira por sabotagem leva horas.
+**No ar e conferido (main do `vagnermartins2026/pizzalia` = `69c37a0`; banco com 197 migrations):**
+- PR #19 nome Pede Pizza (17 funções republicadas) · site de vendas com o nome novo (commit `0295673` no ramo do site)
+- PR #20 ficha do cliente "O que sabemos" + importar planilha · PR #21 M08 Resumo de hoje
+- PR #22 F10 ensaio de backup e carga 10× (relatório `docs/qa/F10_BACKUP_E_CARGA.md`; F10-R03 aplicado)
+- PR #23 correções da revisão de segurança (2º fator em backups e 30 rotinas, CNPJ fora da loja, cf-connecting-ip, teto do link)
+- MayFlower avisada (regra de ouro) de: 2FA nos backups, x-forwarded-for, F10-R01/R02/R03 — sessão do sistema MayFlower
+  `session_01GPRJ8FAh1NbAHH7Si84vWb` respondeu que vai reproduzir; referência do commit enviada.
+
+**Próximos passos sem o dono (por prioridade), ver `docs/BACKLOG.md`:**
+1. N1 · função do servidor `restaurar-backup` (F10-R01/R02: restaurar pela tela estoura ~8 s; loja grande passa do teto do jsonb).
+2. N2 · fila corta em 300 pelos mais antigos → cortar pelos mais novos. N3 · índice de celular ao concluir pedido; `updated_at` na restauração.
+3. L · sobras da ficha de clientes (número da linha com quebra; explicação fixa dos segmentos). M2 · Resumo mais leve se crescer.
+4. Revisão independente (Opus) de cada entrega antes de publicar; prova falha-antes/passa-depois.
+
+**Decisões do dono (com a ação recomendada):**
+- Domínio (DOM no backlog): ligar `pedepizzaapp.com.br` → site de vendas (Cloudflare Pages → Custom domains) e `app.pedepizzaapp.com.br` →
+  Lovable (Settings → Domains); depois o Claude ajusta Auth (Site URL/Redirect URLs), APP_URL/ALLOWED_ORIGINS e o link do CRM.
+- Nome curto na planilha: recomendado "só preencher quando o cadastro estiver vazio" (hoje substitui).
+- Mercado Pago, emissor fiscal + A1, 2FA do dono, R2 (backup fora do Supabase — nunca rodou), Resend, Turnstile do link, INPI, Instagram, jurídico.
+
+**Avisos técnicos:**
+- Ferramentas `mcp__github__` aposentadas: PR por `gh api repos/{o}/{r}/pulls -f ...`; merge `gh api -X PUT .../pulls/N/merge -f sha=<SHA completo>`
+  (405 "Base branch was modified" logo depois de abrir = espere 15 s e repita).
+- Postgres local: `service postgresql start`; senha `ALTER USER postgres PASSWORD 'postgres'` se pedir.
+- Ensaio no banco real: `/tmp/claude-0/ops/ensaio.py <migration> "<consulta>"` (BEGIN…ROLLBACK); aplicar: `python3 scripts/ops/aplica.py
+  supabase/migrations` (de dentro do repo pizzalia); publicar funções: `python3 scripts/ops/publica.py <slugs>`. (Os scripts de /tmp somem
+  no reinício: recrie a partir do padrão — POST na API de administração com `Authorization: Bearer x`.)
+- Conferência no ar: procurar o texto da entrega nos JS de https://pizzalia.lovable.app (seguindo os imports a partir de /login).
+- Duas migrações no mesmo dia: combine o número de versão entre os ramos (já houve choque 20261202030000).
 
 ## Ferramentas e fatos que economizam tempo
 - SQL no banco real: `POST https://api.supabase.com/v1/projects/tsidqofldtkkgexbmtor/database/query` com `{"query": ...}` — a chave entra sozinha pelo proxy (`Authorization: Bearer x`). Nunca imprimir segredo.

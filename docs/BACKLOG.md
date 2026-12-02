@@ -61,7 +61,8 @@ Site de vendas (prévia): https://pizzalia.pages.dev (já com o nome Pede Pizza;
 | N3 | F10-C01 (P3): achar o cliente pelo celular ao concluir pedido lê todos os clientes da loja (índice de expressão) · F10-R04 (P3): restauração grava `updated_at` com a hora dela | banco | pequeno |
 | N4 | Regra de ouro: F10-R01/R02/R03 avisados à sessão do sistema MayFlower em 02/12 (ela vai reproduzir o R03 e medir o R01) | — | feito (aviso) |
 | O | ✅ F10: revisão de segurança independente feita (02/12, Opus, só leitura): nenhum P0; 3 P1 — (A) 2º fator não protege backups e ~40 rotinas que gravam; (B) CNPJ/ambiente da NFC-e gravável pela loja; (C) trote em massa no link de pedidos (IP do x-forwarded-for) — e P2/P3 de 2º fator em tabelas | sistema | — |
-| O2 | Correção dos achados da revisão de segurança (ramo `claude/f10-seguranca`) | banco/funções | em andamento |
+| O2 | ✅ Correção dos achados de segurança no ar (PR #23, merge 69c37a0): 2º fator em backups e 30 rotinas, backup só da admin, CNPJ fora do alcance da loja, origem pelo cf-connecting-ip (provado em produção) e teto do link; 21 tabelas com 2º fator. SQL 1086/1086, telas 3290/3290; 6 funções republicadas; cardápio público conferido | banco/funções | — |
+| O4 | CNPJ/IE/ambiente da NFC-e: hoje só pelo SQL do painel (passo em `docs/fiscal/COMO_LIGAR.md`); tela no painel da Contera quando a nota for ligada | sistema | junto com o fiscal |
 | O3 | Regra de ouro: P1-A e P1-C existem na MayFlower (main 24a9bf7) — avisado à sessão "Site MayFlower — continuação (01/12)" em 02/12 | — | feito (aviso) |
 
 | K | Regra de ouro (sem urgência): o filtro de `roda-sabotagens.sh` da MayFlower lê "aprovado" como "prova" (corrigido aqui no PR #13); lá nenhum teste é afetado hoje, por isso não houve aviso | — | — |
