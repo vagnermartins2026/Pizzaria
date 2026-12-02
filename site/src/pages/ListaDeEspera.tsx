@@ -27,7 +27,7 @@ export function whatsappValido(texto: string): boolean {
 export function montarMensagem(d: Dados, origem = "") {
   const plano = PLANOS.find((p) => p.id === d.plano)?.nome;
   return [
-    `Olá! Quero entrar na lista de espera da ${MARCA.nome}.`,
+    `Olá! Quero entrar na lista de espera do ${MARCA.nome}.`,
     "",
     `Nome: ${d.nome}`,
     `Pizzaria: ${d.pizzaria}`,
@@ -67,7 +67,7 @@ export default function ListaDeEspera() {
           <div>
             <Sobretitulo>Lista de espera</Sobretitulo>
             <h1 className="text-[2.3rem] font-semibold leading-[1.05] tracking-[-0.035em] sm:text-5xl">
-              Saiba antes quando a {MARCA.nome} abrir.
+              Saiba antes quando o {MARCA.nome} abrir.
             </h1>
             <ol className="mt-8 space-y-4 text-lg leading-relaxed">
               <li><strong className="text-carvao">1. Deixe o nome da pizzaria.</strong> Leva um minuto.</li>

@@ -1,4 +1,4 @@
-# Pizzalia
+# Pede Pizza
 
 > Sistema de gestão para pizzarias, vendido por assinatura (SaaS), com um CRM que mostra todo dia quais clientes pararam de pedir e deixa a mensagem de WhatsApp pronta para trazê-los de volta. Fabricado pela Contera. Em pré-lançamento: o sistema está em construção e há uma lista de espera; na abertura, todo plano começa com 14 dias grátis.
 
@@ -20,8 +20,8 @@ Tela da cozinha, entregadores, fidelidade, financeiro com conciliação, integra
 Sem fidelidade no mensal (implantação de R$ 190). Anual com 2 meses grátis e implantação sem custo. Preços podem mudar até a abertura.
 
 ## Páginas
-- [Página inicial](https://www.pizzalia.com.br/)
-- [Lista de espera](https://www.pizzalia.com.br/lista-de-espera)
-- [Guias para donos de pizzaria](https://www.pizzalia.com.br/guias)
-- [Termos de Uso](https://www.pizzalia.com.br/termos)
-- [Política de Privacidade](https://www.pizzalia.com.br/privacidade)
+- [Página inicial](https://pedepizzaapp.com.br/)
+- [Lista de espera](https://pedepizzaapp.com.br/lista-de-espera)
+- [Guias para donos de pizzaria](https://pedepizzaapp.com.br/guias)
+- [Termos de Uso](https://pedepizzaapp.com.br/termos)
+- [Política de Privacidade](https://pedepizzaapp.com.br/privacidade)

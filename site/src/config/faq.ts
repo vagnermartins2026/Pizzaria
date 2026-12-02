@@ -3,7 +3,7 @@ import { LANCAMENTO, MARCA } from "./marca";
 /** Perguntas da página inicial. Só responde o que o PRD já decidiu (docs/PRD.md). */
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: `A ${MARCA.nome} já está funcionando?`,
+    q: `O ${MARCA.nome} já está funcionando?`,
     a: `Ainda não: o sistema está em construção. Entre na lista de espera e avisamos pelo WhatsApp assim que abrir, por ordem de inscrição. Na abertura, todo plano começa com ${LANCAMENTO.diasDeTeste} dias grátis.`,
   },
   {

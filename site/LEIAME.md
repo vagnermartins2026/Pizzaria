@@ -2,7 +2,7 @@
 
 Site de venda do sistema para pizzarias: é por aqui que a pizzaria conhece o sistema, se inscreve e,
 depois da abertura, cria a conta e assina. Nome e domínio recomendados em
-[`../docs/MARCA-E-DOMINIO.md`](../docs/MARCA-E-DOMINIO.md) (**Pizzalia**, `pizzalia.com.br`).
+[`../docs/MARCA-E-DOMINIO.md`](../docs/MARCA-E-DOMINIO.md) (**Pede Pizza**, `pedepizzaapp.com.br`; antes Pizzalia).
 O que depende do dono está em [`../docs/BACKLOG-DO-DONO.md`](../docs/BACKLOG-DO-DONO.md); o plano e o
 andamento, em [`../docs/PLANO-DO-SITE.md`](../docs/PLANO-DO-SITE.md).
 
@@ -29,7 +29,7 @@ vídeo e depoimentos que ainda vão chegar.
 | Guias | `src/config/guias.ts` (o teste confere as contas) |
 | Título e descrição de cada página | `src/config/paginas.ts` |
 | Cores | `tailwind.config.js` |
-| Imagem de compartilhamento e ícones | `node scripts/gerar_imagens.cjs Pizzalia` (gera `public/og-image.png` e os ícones) |
+| Imagem de compartilhamento e ícones | `node scripts/gerar_imagens.cjs "Pede Pizza"` (gera `public/og-image.png` e os ícones) |
 
 ## Páginas
 | Rota | O que é |

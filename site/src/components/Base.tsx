@@ -69,7 +69,8 @@ export function Rodape() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Logo claro />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">{MARCA.descricaoCurta}</p>
+          <p className="mt-3 font-semibold text-white" data-testid="slogan">{MARCA.slogan}</p>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed">{MARCA.descricaoCurta}</p>
           <p className="mt-2 text-xs text-[#BFAFA3]">{MARCA.nome}, {MARCA.assinatura}</p>
         </div>
         <div className="text-sm">

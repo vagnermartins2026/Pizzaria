@@ -128,7 +128,7 @@ export const GUIAS: Guia[] = [
         titulo: "E a meio a meio?",
         paragrafos: [
           "Conte metade de cada sabor: metade da cobertura de um e metade do outro, mais a massa e a caixa inteiras. Se um dos sabores é bem mais caro, a meio a meio pode ter um CMV maior que o das duas pizzas inteiras.",
-          `Fazer essa conta na mão para todo o cardápio dá trabalho. Na ${MARCA.nome}, o estoque com ficha técnica e custo por pizza está previsto para a 3ª etapa do sistema.`,
+          `Fazer essa conta na mão para todo o cardápio dá trabalho. No ${MARCA.nome}, o estoque com ficha técnica e custo por pizza está previsto para a 3ª etapa do sistema.`,
         ],
       },
     ],

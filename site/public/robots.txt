@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.pizzalia.com.br/sitemap.xml
+Sitemap: https://pedepizzaapp.com.br/sitemap.xml

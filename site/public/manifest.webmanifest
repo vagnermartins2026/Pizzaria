@@ -1,6 +1,6 @@
 {
-  "name": "Pizzalia",
-  "short_name": "Pizzalia",
+  "name": "Pede Pizza",
+  "short_name": "Pede Pizza",
   "description": "Sistema de gestão para pizzarias, com CRM que traz o cliente de volta.",
   "start_url": "/",
   "display": "browser",

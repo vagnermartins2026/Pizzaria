@@ -4,26 +4,26 @@
  * Trocou o nome ou o domínio? Mude AQUI e também em index.html (og:site_name, theme-color) e public/robots.txt
  * (arquivos estáticos). Títulos, descrições, canonical e sitemap saem daqui no build (scripts/prerender.mjs).
  *
- * Nome aprovado pelo dono em 11/11/2026. Checagem de domínio feita no mesmo dia nos registros públicos (RDAP do Registro.br, Verisign e Google):
- *   pizzalia.com.br  livre · pizzalia.app livre · pizzalia.com registrado por terceiro
- *   fornalia.com.br  REGISTRADO por terceiro (nome do plano original) · fornalia.app livre
- * Disponibilidade muda a qualquer hora: só vale depois de registrado. Ver docs/MARCA-E-DOMINIO.md.
+ * Nome novo (dono, 01/12/2026): Pede Pizza, slogan "Pediu, pagou, tá no forno", domínio pedepizzaapp.com.br (comprado).
+ * Antes: Pizzalia (aprovado em 11/11/2026). Desenho dos endereços (recomendado): o site de vendas na raiz do domínio e o
+ * sistema (com o link de pedidos de cada pizzaria) em app.pedepizzaapp.com.br. Ver docs/MARCA-E-DOMINIO.md.
  */
 import type { Origem } from "./origem";
 export const MARCA = {
-  nome: "Pizzalia",
+  nome: "Pede Pizza",
+  slogan: "Pediu, pagou, tá no forno",
   /** Selo do fabricante. A marca que aparece para o cliente final é sempre a da pizzaria. */
   assinatura: "by Contera",
-  dominio: "pizzalia.com.br",
+  dominio: "pedepizzaapp.com.br",
   /**
    * Endereço oficial do site (canonical, imagem de prévia, sitemap). A prévia na Cloudflare é gerada com
    * VITE_SITE=https://pizzalia.pages.dev VITE_PREVIA=1 (ver docs/PUBLICAR-SITE.md).
    */
-  site: (import.meta.env?.VITE_SITE as string | undefined) || "https://www.pizzalia.com.br",
+  site: (import.meta.env?.VITE_SITE as string | undefined) || "https://pedepizzaapp.com.br",
   /** Onde o sistema vai morar. O cadastro de assinante fica em `${app}/cadastro`. */
-  app: "https://app.pizzalia.com.br",
-  /** Formato do link de pedidos de cada pizzaria (domínio curto, separado do site). */
-  linkDePedidos: "pizzalia.app",
+  app: "https://app.pedepizzaapp.com.br",
+  /** Formato do link de pedidos de cada pizzaria (mora no sistema: /pedir/<pizzaria>). */
+  linkDePedidos: "app.pedepizzaapp.com.br/pedir",
   descricaoCurta: "Sistema de gestão para pizzarias, com CRM que traz o cliente de volta.",
 } as const;
 
@@ -55,7 +55,7 @@ export const EMPRESA = {
   horarioAtendimento: "seg a sex, 8h às 18h · sáb, 8h às 12h",
 } as const;
 
-export function linkWhatsApp(mensagem = `Olá! Vim pelo site da ${MARCA.nome} e tenho uma dúvida.`): string {
+export function linkWhatsApp(mensagem = `Olá! Vim pelo site do ${MARCA.nome} e tenho uma dúvida.`): string {
   return `https://wa.me/${EMPRESA.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 }
 

@@ -26,8 +26,8 @@ export const PAGINAS: MetaPagina[] = [
     descricao: "Contas de verdade, em reais: cliente que some, comissão de marketplace e custo da pizza.",
   },
   ...GUIAS.map((g) => ({ caminho: `/guias/${g.slug}`, titulo: `${g.titulo} · ${MARCA.nome}`, descricao: g.descricao })),
-  { caminho: "/termos", titulo: `Termos de Uso · ${MARCA.nome}`, descricao: `Termos de uso do site da ${MARCA.nome}.` },
-  { caminho: "/privacidade", titulo: `Política de Privacidade · ${MARCA.nome}`, descricao: `Como a ${MARCA.nome} trata dados pessoais.` },
+  { caminho: "/termos", titulo: `Termos de Uso · ${MARCA.nome}`, descricao: `Termos de uso do site do ${MARCA.nome}.` },
+  { caminho: "/privacidade", titulo: `Política de Privacidade · ${MARCA.nome}`, descricao: `Como o ${MARCA.nome} trata dados pessoais.` },
 ];
 
 export const urlAbsoluta = (caminho: string) => `${MARCA.site}${caminho === "/" ? "/" : caminho}`;

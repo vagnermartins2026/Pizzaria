@@ -3,13 +3,13 @@
  *   public/og-image.png (1200×630, prévia de link no WhatsApp/Instagram/Google)
  *   public/icon-512.png, public/icon-192.png, public/apple-touch-icon.png (180×180)
  * Rodar de novo quando a marca mudar: `node scripts/gerar_imagens.cjs` (precisa do Playwright instalado).
- * O nome vem por argumento para não depender do build: `node scripts/gerar_imagens.cjs Pizzalia`.
+ * O nome vem por argumento para não depender do build: `node scripts/gerar_imagens.cjs "Pede Pizza"`.
  */
 const { chromium } = require("playwright");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
-const nome = process.argv[2] || "Pizzalia";
+const nome = process.argv[2] || "Pede Pizza";
 const pub = join(__dirname, "..", "public");
 const icone = readFileSync(join(pub, "favicon.svg"), "utf8");
 const fontes = `<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500&display=swap" rel="stylesheet">`;

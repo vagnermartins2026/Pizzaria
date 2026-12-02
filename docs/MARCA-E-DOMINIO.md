@@ -3,8 +3,18 @@
 | Campo | Valor |
 |---|---|
 | Data | 2026-11-11 |
-| Status | **Pizzalia aprovado pelo dono em 11/11/2026.** Falta INPI e registrar os domínios |
+| Status | **Nome novo: Pede Pizza** (dono, 01/12/2026), slogan "Pediu, pagou, tá no forno", domínio **pedepizzaapp.com.br comprado**. Antes: Pizzalia (11/11/2026). Falta o INPI |
 | Onde mudar | `site/src/config/marca.ts` (fonte única do site) |
+
+## 0. Endereços com o domínio novo (recomendação, 02/12/2026)
+| Endereço | Para quê | Onde liga |
+|---|---|---|
+| `pedepizzaapp.com.br` (e `www`, que redireciona) | site de vendas | Cloudflare Pages, projeto `pizzalia` → Custom domains |
+| `app.pedepizzaapp.com.br` | o sistema e o link de pedidos de cada pizzaria (`/pedir/<pizzaria>`) | Lovable → Settings → Domains |
+
+Por quê: um domínio só (o que foi comprado), o cliente reconhece o nome no link de pedidos, e o site de vendas pode mudar
+sem tocar no sistema. Alternativa: tudo no Lovable (site de vendas dentro do sistema) — descartada, mistura publicação do
+sistema com a do site.
 
 ## 1. O que mudou desde o plano de negócio
 O plano ([`PLANO-DE-NEGOCIO.md`](./PLANO-DE-NEGOCIO.md), seção 2) recomendava **Fornalia**. Na

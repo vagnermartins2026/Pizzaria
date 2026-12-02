@@ -90,7 +90,7 @@ export function Guia() {
         ))}
         <div className="mt-16 rounded-3xl bg-carvao p-7 text-[#E9DDD3] sm:p-9">
           <p className="font-titulo text-2xl font-semibold leading-tight tracking-[-0.02em] text-white">
-            A {MARCA.nome} faz essas contas por você, todo dia.
+            O {MARCA.nome} faz essas contas por você, todo dia.
           </p>
           <p className="mt-3 leading-relaxed">Pedidos, caixa e a lista de quem sumiu, com a mensagem pronta no WhatsApp.</p>
           <CtaPrincipal claro className="mt-7" />

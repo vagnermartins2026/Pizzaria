@@ -127,7 +127,7 @@ export default function Inicio() {
               Quantos clientes <span className="text-tomate">pararam de pedir</span> na sua pizzaria este mês?
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed sm:text-xl">
-              A {MARCA.nome} junta os pedidos do link, do balcão e do telefone, fecha o caixa sem diferença e, todo dia,
+              O {MARCA.nome} junta os pedidos do link, do balcão e do telefone, fecha o caixa sem diferença e, todo dia,
               mostra quem sumiu, com a mensagem de WhatsApp pronta para trazer de volta.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -216,7 +216,7 @@ export default function Inicio() {
               </ul>
             </div>
             <div className="rounded-3xl bg-white p-7 shadow-[0_0_0_1.5px_#C2361C,0_30px_70px_-40px_rgba(194,54,28,.5)] md:p-9">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-tomate-escuro">Com a {MARCA.nome}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-tomate-escuro">Com o {MARCA.nome}</p>
               <ul className="mt-6 space-y-3.5 text-[16px] text-carvao">
                 {[
                   "Pedido do link cai pronto no painel e na cozinha",
@@ -308,7 +308,7 @@ export default function Inicio() {
           <p className="mt-5 text-lg leading-relaxed">Comparamos jeitos de vender, não marcas.</p>
           <div className="mt-10 overflow-hidden rounded-3xl bg-white shadow-[0_0_0_1px_#F0E2CF]">
             <table className="w-full text-left text-[14px] sm:text-[15px]">
-              <caption className="sr-only">Comparação entre pedir pelo WhatsApp, pelo marketplace e pela {MARCA.nome}</caption>
+              <caption className="sr-only">Comparação entre pedir pelo WhatsApp, pelo marketplace e pelo {MARCA.nome}</caption>
               <thead>
                 <tr>
                   <th scope="col" className="px-4 py-4 font-normal sm:px-6">O que a pizzaria precisa</th>
