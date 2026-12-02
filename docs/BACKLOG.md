@@ -34,6 +34,7 @@ Site de vendas (prévia): https://pizzalia.pages.dev (já com o nome Pede Pizza;
 | 26 | J2 · Link de pedidos baixa só o que usa: no build, de 61 arquivos/895 kB para 42/481 kB; no ar, 4G lento: cardápio na tela em 3,3–3,9 s (eram 6,3–7,0 s antes do J). Corrigido na conferência cega: navegar do sistema para /pedir sem recarregar derrubaria a tela | PR #17; tela 3268/3268; pedido nº 4 feito pela tela do celular no ar (depois cancelado); tela de entrar sem erro |
 | 28 | Nome novo: **Pede Pizza**, slogan "Pediu, pagou, tá no forno" (dono, 01/12/2026), na tela de entrar, título da aba, ícone do celular, página sem conexão e nos textos das funções do servidor (17 republicadas) | PR #19; tela 3262/3262; teste novo falha no antigo (4/4) e passa no novo; no ar: título "Pede Pizza — Gestão para pizzarias" e slogan no pacote |
 | 29 | Site de vendas com o nome Pede Pizza, slogan no rodapé, imagem de prévia nova e endereços pedepizzaapp.com.br (site na raiz, sistema em app.); documentos do projeto renomeados | commit `0295673` no ramo do site; teste falha no antigo (4/4) e passa no novo; build 25/25; no ar conferido |
+| 30 | Ficha do cliente: "O que sabemos sobre este cliente" (RF-52) e importar clientes por planilha CSV com prévia e relatório (RF-55, até 2.000 linhas) | PR #20; conferência cega Opus sem P0/P1 (P2/P3 corrigidos); motor do CRM com resultado idêntico no banco real (790 clientes, mesma assinatura antes/depois); no ar conferido |
 | 27 | Regra de ouro ao contrário (achado da MayFlower): registro na Saúde e tratador de falhas já na partida, fora do link de pedidos (numa aba antiga depois de publicar, o registro se perdia) | PR #18; tela 3268/3268; teste falha sem a correção; no ar `mwm8pm9r` (/pedir sem a Saúde, /login com ela, sem erros) |
 | 18 | M07 · CRM publicado: 254 clientes para chamar hoje, link de pedidos nas mensagens, 492 autorizações | PR #9; gabarito 466/218 idêntico |
 
@@ -49,6 +50,11 @@ Site de vendas (prévia): https://pizzalia.pages.dev (já com o nome Pede Pizza;
 | C | ✅ feito (item 18) · M07 · CRM | sistema | — |
 | E | ✅ feito (item 24) · Cardápio e fila nos atalhos | tela | — |
 | F | Ligar o domínio ao site e ao sistema (depois do D1) | Cloudflare/Lovable | pequeno |
+
+| L | Ficha do cliente — sobras da conferência (P3): número da linha errado quando uma célula tem quebra de linha; nome curto da planilha troca o nome completo (decisão: manter ou só preencher vazio?); explicação dos segmentos escrita fixa na tela (fica diferente se a loja mudar os parâmetros do CRM) | tela/banco | pequeno |
+| M | Resumo de hoje (M08) — em conferência/união com a main; publicar | sistema | em andamento |
+| N | F10: ensaio de restauração do backup e teste de carga 10× (só no banco local) | servidor | em andamento |
+| O | F10: revisão de segurança independente (depois do M08 no ar) | sistema | a fazer |
 
 | K | Regra de ouro (sem urgência): o filtro de `roda-sabotagens.sh` da MayFlower lê "aprovado" como "prova" (corrigido aqui no PR #13); lá nenhum teste é afetado hoje, por isso não houve aviso | — | — |
 
