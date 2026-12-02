@@ -56,7 +56,9 @@ Site de vendas (prévia): https://pizzalia.pages.dev (já com o nome Pede Pizza;
 | M | ✅ feito (item 31) · Resumo de hoje | sistema | — |
 | M2 | Resumo de hoje (P2, sem pressa): o cálculo roda o motor inteiro do CRM (936 ms numa base de 60 mil vendas); se crescer, versão enxuta só com VIP e elegíveis | banco | pequeno |
 | N | F10: ensaio de restauração do backup e teste de carga 10× (só no banco local) | servidor | em andamento |
-| O | F10: revisão de segurança independente (depois do M08 no ar) | sistema | a fazer |
+| O | ✅ F10: revisão de segurança independente feita (02/12, Opus, só leitura): nenhum P0; 3 P1 — (A) 2º fator não protege backups e ~40 rotinas que gravam; (B) CNPJ/ambiente da NFC-e gravável pela loja; (C) trote em massa no link de pedidos (IP do x-forwarded-for) — e P2/P3 de 2º fator em tabelas | sistema | — |
+| O2 | Correção dos achados da revisão de segurança (ramo `claude/f10-seguranca`) | banco/funções | em andamento |
+| O3 | Regra de ouro: P1-A e P1-C existem na MayFlower (main 24a9bf7) — avisado à sessão "Site MayFlower — continuação (01/12)" em 02/12 | — | feito (aviso) |
 
 | K | Regra de ouro (sem urgência): o filtro de `roda-sabotagens.sh` da MayFlower lê "aprovado" como "prova" (corrigido aqui no PR #13); lá nenhum teste é afetado hoje, por isso não houve aviso | — | — |
 
