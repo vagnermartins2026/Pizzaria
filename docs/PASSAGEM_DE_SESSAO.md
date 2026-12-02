@@ -34,9 +34,9 @@ repositório Pizzaria, pasta `site/`) e sistema em `app.pedepizzaapp.com.br` (Lo
 - Ferramentas `mcp__github__` aposentadas: PR por `gh api repos/{o}/{r}/pulls -f ...`; merge `gh api -X PUT .../pulls/N/merge -f sha=<SHA completo>`
   (405 "Base branch was modified" logo depois de abrir = espere 15 s e repita).
 - Postgres local: `service postgresql start`; senha `ALTER USER postgres PASSWORD 'postgres'` se pedir.
-- Ensaio no banco real: `/tmp/claude-0/ops/ensaio.py <migration> "<consulta>"` (BEGIN…ROLLBACK); aplicar: `python3 scripts/ops/aplica.py
-  supabase/migrations` (de dentro do repo pizzalia); publicar funções: `python3 scripts/ops/publica.py <slugs>`. (Os scripts de /tmp somem
-  no reinício: recrie a partir do padrão — POST na API de administração com `Authorization: Bearer x`.)
+- Ensaio no banco real: `scripts/ops/ensaio.py <migration> "<consulta>"` (BEGIN…ROLLBACK); aplicar: `python3 scripts/ops/aplica.py
+  supabase/migrations` (de dentro do repo pizzalia); publicar funções: `python3 scripts/ops/publica.py <slugs>`. Também em `scripts/ops/`:
+  `crmhash.py` (assinatura do motor do CRM antes/depois de uma migração) e `procura-no-ar.py <site> "<texto>"` (conferência no ar).
 - Conferência no ar: procurar o texto da entrega nos JS de https://pizzalia.lovable.app (seguindo os imports a partir de /login).
 - Duas migrações no mesmo dia: combine o número de versão entre os ramos (já houve choque 20261202030000).
 
