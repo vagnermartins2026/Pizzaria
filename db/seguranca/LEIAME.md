@@ -1,4 +1,4 @@
-# Pacote de segurança (Pizzalia)
+# Pacote de segurança (Pede Pizza)
 
 Regras de acesso (RLS) e permissões para `db/crm` e `db/pedidos`, prontas para ligar no dia do remix.
 

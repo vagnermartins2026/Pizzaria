@@ -1,6 +1,6 @@
-# Motor do CRM em SQL (Pizzalia)
+# Motor do CRM em SQL (Pede Pizza)
 
-O núcleo do diferencial da Pizzalia (PRD §10 e §11.6), escrito **antes da base remixada** e independente dela.
+O núcleo do diferencial do Pede Pizza (PRD §10 e §11.6), escrito **antes da base remixada** e independente dela.
 
 | Arquivo | O que é |
 |---|---|

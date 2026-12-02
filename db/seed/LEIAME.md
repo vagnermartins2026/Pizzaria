@@ -1,4 +1,4 @@
-# Carregador da pizzaria demo + usuário de teste (Pizzalia)
+# Carregador da pizzaria demo + usuário de teste (Pede Pizza)
 
 Objetivo: o dono entrar com um **usuário de teste (papel Dono)** e ver a pizzaria fictícia **Forno da Vila (DEMO)**
 funcionando com dados em todos os módulos.

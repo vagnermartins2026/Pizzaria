@@ -1,4 +1,4 @@
-# Status do sistema Pizzalia (13/11/2026)
+# Status do sistema Pede Pizza, antigo Pizzalia (13/11/2026; nome novo em 01/12/2026)
 
 Base: remix da MayFlower adaptado ao TanStack · repositório `vagnermartins2026/pizzalia` (main) · Supabase `tsidqofldtkkgexbmtor`
 (conta "Contera 7º", plano grátis) · projeto do Lovable `b36cc75c-682a-4876-92b5-62b9a921a918` (ainda NÃO publicado).

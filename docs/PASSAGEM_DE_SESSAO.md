@@ -1,4 +1,4 @@
-# Passagem de sessão — Pizzalia
+# Passagem de sessão — Pede Pizza (antigo Pizzalia)
 
 ## ▶️ RETOMADA (18/11/2026, 13h UTC) — comece por aqui
 

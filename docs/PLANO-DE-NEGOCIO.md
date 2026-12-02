@@ -1,4 +1,6 @@
-# Plano de negócio: Pizzalia by Contera
+# Plano de negócio: Pede Pizza by Contera
+
+> **Nome novo (dono, 01/12/2026):** o produto passa a se chamar **Pede Pizza**, slogan **"Pediu, pagou, tá no forno"**, domínio **pedepizzaapp.com.br** (comprado). Onde este documento diz "Pizzalia", leia "Pede Pizza"; o texto abaixo guarda o histórico da escolha do nome.
 
 | Campo | Valor |
 |---|---|
@@ -30,8 +32,8 @@ que ele usa. "ERP" fica para material com contador, investidor ou rede de franqu
   e funciona como domínio e como link de cardápio (`pizzalia.app/sua-pizzaria`).
 - É um nome inventado, então tem mais chance de registro do que um nome genérico. O registro dos
   domínios e da marca está no backlog do dono (sessão do site, itens D1 a D3).
-- Assinatura de marca: **"Pizzalia, by Contera"**. A Contera é a fabricante (selo discreto no
-  sistema); a Pizzalia é o produto. Isso permite lançar depois outras verticais
+- Assinatura de marca: **"Pede Pizza, by Contera"** (era "Pizzalia, by Contera"). A Contera é a fabricante (selo discreto no
+  sistema); o Pede Pizza é o produto. Isso permite lançar depois outras verticais
   (hamburgueria, açaí) com a mesma base.
 
 | Alternativa | Prós | Contras |
