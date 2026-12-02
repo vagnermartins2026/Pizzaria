@@ -55,7 +55,11 @@ Site de vendas (prévia): https://pizzalia.pages.dev (já com o nome Pede Pizza;
 | L | Ficha do cliente — sobras da conferência (P3): número da linha errado quando uma célula tem quebra de linha; nome curto da planilha troca o nome completo (decisão: manter ou só preencher vazio?); explicação dos segmentos escrita fixa na tela (fica diferente se a loja mudar os parâmetros do CRM) | tela/banco | pequeno |
 | M | ✅ feito (item 31) · Resumo de hoje | sistema | — |
 | M2 | Resumo de hoje (P2, sem pressa): o cálculo roda o motor inteiro do CRM (936 ms numa base de 60 mil vendas); se crescer, versão enxuta só com VIP e elegíveis | banco | pequeno |
-| N | F10: ensaio de restauração do backup e teste de carga 10× (só no banco local) | servidor | em andamento |
+| N | ✅ F10 ensaio e carga (PR #22, relatório `docs/qa/F10_BACKUP_E_CARGA.md`): restauração volta certa (68 tabelas, mesmas somas); carga 10× com p95 ≤ 78 ms e 0 erro; F10-R03 (1ª restauração em projeto novo: 405–549 s → 17,8 s) aplicado no banco em 02/12 | servidor | — |
+| N1 | F10-R01/R02 (P1): restaurar pela tela estoura o tempo (18 MB → ~13 s; limite ~8 s) e loja grande passa do teto do jsonb → função do servidor `restaurar-backup` que restaura por tabela com limite próprio. Até lá: restaurar só com o desenvolvedor (manual atualizado) | funções/banco | a fazer |
+| N2 | F10-C03 (P2): a fila corta em 300 pedidos do mais antigo para o mais novo — com muitos pedidos esquecidos em andamento, o novo some do painel; cortar pelos mais novos | banco | pequeno |
+| N3 | F10-C01 (P3): achar o cliente pelo celular ao concluir pedido lê todos os clientes da loja (índice de expressão) · F10-R04 (P3): restauração grava `updated_at` com a hora dela | banco | pequeno |
+| N4 | Regra de ouro: F10-R01/R02/R03 avisados à sessão do sistema MayFlower em 02/12 (ela vai reproduzir o R03 e medir o R01) | — | feito (aviso) |
 | O | ✅ F10: revisão de segurança independente feita (02/12, Opus, só leitura): nenhum P0; 3 P1 — (A) 2º fator não protege backups e ~40 rotinas que gravam; (B) CNPJ/ambiente da NFC-e gravável pela loja; (C) trote em massa no link de pedidos (IP do x-forwarded-for) — e P2/P3 de 2º fator em tabelas | sistema | — |
 | O2 | Correção dos achados da revisão de segurança (ramo `claude/f10-seguranca`) | banco/funções | em andamento |
 | O3 | Regra de ouro: P1-A e P1-C existem na MayFlower (main 24a9bf7) — avisado à sessão "Site MayFlower — continuação (01/12)" em 02/12 | — | feito (aviso) |
