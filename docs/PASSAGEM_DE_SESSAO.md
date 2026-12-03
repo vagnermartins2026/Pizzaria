@@ -1,25 +1,28 @@
 # Passagem de sessão — Pede Pizza (antigo Pizzalia)
 
-## ▶️ RETOMADA (03/12/2026) — comece por aqui
+## ▶️ RETOMADA (03/12/2026, fim do dia) — comece por aqui
 
-**O que esta sessão fez (disparada por aviso automático, sem o dono presente):**
-- N2 e N3 prontos e provados, mas **NÃO publicados**: o acesso de escrita ao `vagnermartins2026/pizzalia` foi recusado pelo controle de
-  permissões da sessão (o pedido veio de um aviso automático, não de uma mensagem do dono). O trabalho está em
-  `docs/patches/N2-N3-fila-e-celular.patch` (2 commits sobre a main `69c37a0`). Provas: telas 3292/3292, banco 1088/1088, teste do N2 falha
-  no código antigo, teste do N3 compara base sem/com a migração (5.000 linhas lidas → < 20), ensaio no banco real em BEGIN/ROLLBACK com
-  Index Scan no índice novo (nada ficou: o índice não existe na produção), conferência cega Opus sem P0/P1/P2 (P3 corrigidos).
-- **Para publicar** (precisa do dono liberar a escrita no pizzalia nesta ou noutra sessão): `git am docs/patches/N2-N3-fila-e-celular.patch`
-  num clone da main do pizzalia → ramo `claude/n2-n3-fila-e-celular` → PR → merge (SHA completo) → `aplica.py` aplica a migração
-  20261203010000 (a integração do GitHub pode aplicar sozinha) → conferir `to_regclass('public.idx_customers_user_celular')` e o texto no ar.
+**Pedido do dono (03/12):** "Adiante tudo que der; o que precisar de decisão minha, anote no backlog e pule."
 
-**N1 · desenho recomendado (não implementado):** função `restaurar-backup` que recebe o arquivo já conferido pela tela (o texto, sem
-reinterpretar o JSON, para poupar memória), confere o login e abre uma conexão direta ao banco (`SUPABASE_DB_URL`) numa transação com
-`SET LOCAL statement_timeout = '140s'`, `set_config('request.jwt.claims', <claims do JWT conferido>, true)` e `SET LOCAL ROLE authenticated`,
-e chama a MESMA `restore_backup_atomic` — todas as travas de hoje (dona, 2º fator, assinatura, arquivo incoerente) continuam valendo, só o
-limite de tempo muda (o `statement_timeout` do papel vale no login, não no SET ROLE — conferir isso no Supabase antes). Resolve o F10-R01
-(até ~118 MB / 30 mil vendas). O F10-R02 (> 256 MB) continua: exige restaurar por tabela, item separado. Junto: F10-R04 (`updated_at`).
-Alternativas descartadas: subir o limite do papel `authenticated` (vale para todo o sistema); chamar com a chave de serviço (perde o
-`auth.uid()` e as travas).
+**Prontos e provados, NÃO publicados** (o controle de permissões recusa `add_repo` com escrita no `pizzalia`, mesmo com o pedido do
+dono — item PUB do backlog). Tudo em `docs/patches/pede-pizza-03-12-N1-N2-N3-L.patch` = 5 commits sobre a main `69c37a0`
+(o clone local tinha o ramo `claude/n2-n3-fila-e-celular`):
+1. **N2** · a fila lê em andamento e encerrados de hoje em 2 consultas, cada uma com os 300 mais novos (pedido novo nunca some).
+2. **N3** · migração `20261203010000` (índice do celular normalizado; ensaio na produção = Index Scan).
+3. **L** · migração `20261203020000` (a ficha explica o segmento com os parâmetros do CRM da loja) + nome da planilha sem quebra de linha.
+4. **N1** · edge `restaurar-backup` (F10-R01): confere o JWT, conexão direta (`SUPABASE_DB_URL`), transação com `statement_timeout` 140 s,
+   claims do JWT + `SET LOCAL ROLE authenticated`, confere `auth.uid()` = sub (a rotina PULA as travas sem pessoa) e chama a MESMA
+   `restore_backup_atomic`. Teto 60 MB lido em partes. Tela usa a edge (cai na chamada direta só com 404). Conferido na produção em
+   BEGIN/ROLLBACK: `postgres` é membro de `authenticated`, não é superusuário; depois do SET ROLE o limite fica 140 s e `auth.uid()` é a pessoa.
+Provas: telas 3304/3304; banco 1092+ (ver o fim da rodada); conferências cegas Opus sem P0/P1 (P3 corrigidos); sabotagens pegas.
+
+**Para publicar:** `git am docs/patches/pede-pizza-03-12-N1-N2-N3-L.patch` num clone da main do pizzalia → PR → merge (SHA completo;
+a integração publica a edge nova e aplica as 2 migrações) → conferir `idx_customers_user_celular`, `clientes_o_que_sabemos` com
+'limites', a edge `restaurar-backup` respondendo 401 sem login, e o texto no ar (`procura-no-ar.py`). Depois, restaurar o backup da
+loja demo pela tela (ensaio real do N1) e anotar o tempo.
+
+**Próximos sem o dono:** F10-R02 (restaurar por tabela, loja > 60 MB) · F10-R04 (`updated_at` na restauração) · M2 (Resumo enxuto, só se crescer).
+**Decisões do dono:** PUB (liberar escrita) · nome curto da planilha (recomendado: só preencher vazio) · as de sempre (domínio, MP, fiscal, R2…).
 
 ## RETOMADA anterior (02/12/2026)
 
