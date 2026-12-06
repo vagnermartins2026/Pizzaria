@@ -2,6 +2,11 @@
 
 ## ▶️ RETOMADA (06/12/2026) — comece por aqui
 
+**PUBLICADO em 06/12:** PR #24 juntado (`36aa80e`); 3 migrações aplicadas (200/200); edge `restaurar-backup` v1 (verify_jwt, 401 sem
+login); site publicado pelo dono no Lovable (o `deploy_project` pelo conector não pegou duas vezes) — no ar `index-CQSWv-pi` com
+`restaurar-backup`, `x-loja` e `inativo_dias` no pacote; /login e /pedir/forno-da-vila-demo sem erro. Falta: ensaio real do N1 (restaurar
+o backup da loja demo pela tela, logado como dona, e anotar o tempo) — o controle de permissões barrou a chamada contra a loja real.
+
 **06/12:** o dono repetiu "adiante tudo"; `add_repo` com escrita no `pizzalia` foi recusado de novo (item PUB). Feito: **F10-R04**
 (migração `20261206010000`: a restauração preserva o `updated_at` do arquivo na parte principal; nos módulos marca a hora atual),
 ensaio na produção em BEGIN/ROLLBACK, conferência cega Opus (1 P3, corrigido com teste e sabotagem). O patch passou a ter 6 commits:
