@@ -1,7 +1,7 @@
 From e7da6fb2fc48b02df60bb441e11c573f512e8f09 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 2 Dec 2026 12:56:53 +0000
-Subject: [PATCH 1/5] =?UTF-8?q?N2=20e=20N3=20(F10):=20fila=20corta=20pelos?=
+Subject: [PATCH 1/6] =?UTF-8?q?N2=20e=20N3=20(F10):=20fila=20corta=20pelos?=
  =?UTF-8?q?=20pedidos=20mais=20novos=20e=20=C3=ADndice=20do=20celular=20do?=
  =?UTF-8?q?=20cliente?=
 MIME-Version: 1.0
@@ -249,7 +249,7 @@ index 0000000..545666c
 From c6815bf92816183c065ab3c6e68792315f58a0a2 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 2 Dec 2026 12:58:11 +0000
-Subject: [PATCH 2/5] =?UTF-8?q?N2/N3:=20sobras=20P3=20da=20confer=C3=AAnci?=
+Subject: [PATCH 2/6] =?UTF-8?q?N2/N3:=20sobras=20P3=20da=20confer=C3=AAnci?=
  =?UTF-8?q?a=20cega=20(n=C3=BAmeros=20do=20aviso=20em=20ordem;=20revers?=
  =?UTF-8?q?=C3=A3o=20s=C3=B3=20dentro=20de=20transa=C3=A7=C3=A3o)?=
 MIME-Version: 1.0
@@ -295,7 +295,7 @@ index cd207f8..e0b7ae8 100644
 From 8816d52f56b7d06dedbaa43310c2a7cf6b1b8121 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 3 Dec 2026 20:05:05 +0000
-Subject: [PATCH 3/5] =?UTF-8?q?L:=20ficha=20do=20cliente=20=E2=80=94=20seg?=
+Subject: [PATCH 3/6] =?UTF-8?q?L:=20ficha=20do=20cliente=20=E2=80=94=20seg?=
  =?UTF-8?q?mento=20explicado=20com=20os=20par=C3=A2metros=20do=20CRM=20da?=
  =?UTF-8?q?=20loja=20e=20nome=20da=20planilha=20sem=20quebra=20de=20linha?=
 MIME-Version: 1.0
@@ -667,7 +667,7 @@ index 0000000..944ca86
 From ea8403771e66890766a2804d703c25eac2c13a18 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 3 Dec 2026 20:06:42 +0000
-Subject: [PATCH 4/5] =?UTF-8?q?N2=20(sobra=20P3):=20a=20fila=20l=C3=AA=20e?=
+Subject: [PATCH 4/6] =?UTF-8?q?N2=20(sobra=20P3):=20a=20fila=20l=C3=AA=20e?=
  =?UTF-8?q?m=20andamento=20e=20encerrados=20de=20hoje=20em=20duas=20consul?=
  =?UTF-8?q?tas,=20cada=20uma=20com=20teto=20pr=C3=B3prio?=
 MIME-Version: 1.0
@@ -874,7 +874,7 @@ index bbb9604..77f8f95 100644
 From 1990ef00cd8437e175a1f57dee111b69532e96fc Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 3 Dec 2026 20:47:50 +0000
-Subject: [PATCH 5/5] =?UTF-8?q?N1=20(F10-R01):=20restaurar=20o=20backup=20?=
+Subject: [PATCH 5/6] =?UTF-8?q?N1=20(F10-R01):=20restaurar=20o=20backup=20?=
  =?UTF-8?q?pelo=20servidor,=20com=20limite=20de=20tempo=20pr=C3=B3prio=20e?=
  =?UTF-8?q?=20as=20mesmas=20travas?=
 MIME-Version: 1.0
@@ -1704,6 +1704,435 @@ index 0000000..6e72813
 +  for (const [k, v] of Object.entries(corsHeaders)) resposta.headers.set(k, v);
 +  return resposta;
 +}));
+-- 
+2.43.0
+
+
+From 7ff38e76f0d9c0e2a246def18ac271ab9786517d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 6 Dec 2026 15:20:17 +0000
+Subject: [PATCH 6/6] =?UTF-8?q?F10-R04:=20a=20restaura=C3=A7=C3=A3o=20do?=
+ =?UTF-8?q?=20backup=20preserva=20o=20updated=5Fat=20do=20arquivo?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A restauração gravava cada linha com o updated_at do arquivo e logo depois a atualizava; o
+gatilho genérico update_updated_at (47 gatilhos) trocava a data pela hora da restauração
+(vendas, despesas fixas, parceiros e prêmios do Clube, compras).
+Migração 20261206010000: backup_modulos_antes liga o sinal mf.restauracao_carimbo (só nesta
+transação) e update_updated_at mantém a data enquanto a restauração está na parte principal;
+na parte dos módulos (backup_modulos_depois liga mf.restauracao_loja) as mudanças de
+propósito voltam a marcar a hora atual (achado da conferência cega). Fora da restauração,
+nada muda. Tolerante a base sem 20261130010000; reversão em docs/auditoria.
+Teste: sem a migração as vendas voltam com a hora da restauração, com ela com a do arquivo;
+o módulo marca a hora atual; UPDATE comum e sinal de outra transação iguais; sabotagens
+pegas. Ensaio na produção (BEGIN/ROLLBACK) nas duas fases.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01GPRJ8GLFGFzPDWPVLfjgHw
+---
+ docs/auditoria/rollback-20261206010000.sql    |  36 ++++++
+ .../sql/lote98-indices-e-rotinas.test.ts      |   1 +
+ src/__tests__/sql/motor-dinheiro.test.ts      |  10 +-
+ ...-f10-r04-restauracao-preserva-data.test.ts | 115 ++++++++++++++++++
+ .../sql/pizzalia-backup-modulos.test.ts       |   6 +-
+ src/__tests__/sql/pizzalia-m12-fiscal.test.ts |   6 +-
+ .../sql/saas04-isolamento-conferencia.test.ts |   8 +-
+ ...izza_f10_r04_restauracao_preserva_data.sql |  66 ++++++++++
+ 8 files changed, 239 insertions(+), 9 deletions(-)
+ create mode 100644 docs/auditoria/rollback-20261206010000.sql
+ create mode 100644 src/__tests__/sql/pedepizza-f10-r04-restauracao-preserva-data.test.ts
+ create mode 100644 supabase/migrations/20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql
+
+diff --git a/docs/auditoria/rollback-20261206010000.sql b/docs/auditoria/rollback-20261206010000.sql
+new file mode 100644
+index 0000000..1760796
+--- /dev/null
++++ b/docs/auditoria/rollback-20261206010000.sql
+@@ -0,0 +1,36 @@
++-- Reversão de 20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql: update_updated_at e backup_modulos_antes voltam ao que
++-- eram (a restauração volta a gravar a hora dela no updated_at das linhas que atualiza). Mesmas assinaturas: permissões ficam.
++-- Idempotente. Rodar dentro de uma transação (o painel SQL do Supabase já faz).
++SET LOCAL lock_timeout = '5s';
++
++CREATE OR REPLACE FUNCTION public.update_updated_at()
++ RETURNS trigger
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++ SET search_path TO 'public'
++AS $function$
++BEGIN
++  NEW.updated_at = now();
++  RETURN NEW;
++END;
++$function$;
++
++DO $r04b$
++BEGIN
++  IF to_regprocedure('public.backup_modulos_antes(uuid,jsonb)') IS NOT NULL THEN
++    EXECUTE $sql$
++CREATE OR REPLACE FUNCTION public.backup_modulos_antes(p_loja uuid, p_dados jsonb)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SET search_path TO 'public'
++AS $fn$
++BEGIN
++  RETURN jsonb_build_object(
++    'crm_consentimentos', (SELECT coalesce(jsonb_agg(to_jsonb(c) ORDER BY c.id), '[]'::jsonb) FROM public.crm_consentimentos c WHERE c.user_id = p_loja),
++    'crm_contatos', (SELECT coalesce(jsonb_agg(to_jsonb(c) ORDER BY c.id), '[]'::jsonb) FROM public.crm_contatos c WHERE c.user_id = p_loja));
++END $fn$;
++$sql$;
++  END IF;
++END $r04b$;
++
++COMMENT ON FUNCTION public.update_updated_at() IS NULL;
+diff --git a/src/__tests__/sql/lote98-indices-e-rotinas.test.ts b/src/__tests__/sql/lote98-indices-e-rotinas.test.ts
+index e6d7d66..e5c262d 100644
+--- a/src/__tests__/sql/lote98-indices-e-rotinas.test.ts
++++ b/src/__tests__/sql/lote98-indices-e-rotinas.test.ts
+@@ -413,6 +413,7 @@ describe.skipIf(!SQL_TESTS_ENABLED)("lote 98 · ida e volta, agendamentos e prov
+     "20261202040000_pedepizza_f10_seguranca.sql" /* Pede Pizza F10 · exige as tabelas do M02, M03 e M12 e o link do Pix: sai junto */,
+     "20261203010000_pedepizza_n3_indice_celular.sql" /* Pede Pizza N3 · índice novo em customers, que o 98 não conhece: sai junto */,
+     "20261203020000_pedepizza_l_limites_do_segmento.sql" /* Pede Pizza L · troca clientes_o_que_sabemos (exige a 20261202020000): sai junto */,
++    "20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql" /* Pede Pizza F10-R04 · troca update_updated_at e backup_modulos_antes (exige a 20261130010000): sai junto */,
+     // SITE-L-22 (12/11, depois do 98) · troca subscription_apply_payment e acrescenta uma restrição em subscription_payments
+     "20261112080000_site_l22_pagamento_idempotente.sql",
+     // SITE-L-25 (depois do 98) · troca subscription_apply_payment de novo
+diff --git a/src/__tests__/sql/motor-dinheiro.test.ts b/src/__tests__/sql/motor-dinheiro.test.ts
+index 8fce011..8b6e0f6 100644
+--- a/src/__tests__/sql/motor-dinheiro.test.ts
++++ b/src/__tests__/sql/motor-dinheiro.test.ts
+@@ -62,8 +62,8 @@ describe.skipIf(!SQL_TESTS_ENABLED)("motor de dinheiro no banco (BASELINE + migr
+   // AU-10b · mexe no estorno do 96 e é a última da noite do AE-06: sai logo depois do SITE-L-27 e volta antes dele
+   // SITE-L-27 · troca o gatilho do pagamento (lote 102) e o aviso da mensalidade (SaaS item 8); aplicado DEPOIS do AU-10b (12/11, ~17h15): sai logo depois do item 6 e volta logo antes dele
+   // SaaS item 6 · põe a trava do módulo em funções dos lotes 98, 100 e 8; vai para a produção DEPOIS do Pix (ordem: 94 → 3 → 8 → AE-06 → AU-10b → Pix → 6): sai primeiro e volta por último
+-  const DESFAZ_47 = `${lerArq("docs/auditoria/rollback-20261203020000.sql")}\n${lerArq("docs/auditoria/rollback-20261202040000.sql")}\n${lerArq("docs/auditoria/rollback-20261202020000.sql")}\n${lerArq("docs/auditoria/rollback-20261202010000.sql")}\n${lerArq("docs/auditoria/rollback-20261130010000.sql")}\n${lerArq("docs/auditoria/rollback-20261129010000.sql")}\n${lerArq("docs/auditoria/rollback-20261128010000.sql")}\n${lerArq("docs/auditoria/rollback-20261127010000.sql")}\n${lerArq("docs/auditoria/rollback-20261126010000.sql")}\n${lerArq("docs/auditoria/rollback-20261125010000.sql")}\n${lerArq("docs/auditoria/rollback-20261124010000.sql")}\n${lerArq("docs/auditoria/rollback-20261116010000.sql")}\n${lerArq("docs/auditoria/rollback-20261120040000.sql")}\n${lerArq("docs/auditoria/rollback-20261122010000.sql")}\n${lerArq("docs/auditoria/rollback-20261112070000.sql")}\n${lerArq("docs/auditoria/rollback-20261112060000.sql")}\n${lerArq("docs/auditoria/rollback-20261112050000.sql")}\n${lerArq("docs/auditoria/rollback-20261110010000.sql")}\n${lerArq("docs/auditoria/rollback-20261108030000.sql")}\n${lerArq("docs/auditoria/rollback-20261108020000.sql")}\n${lerArq("docs/auditoria/rollback-20261108010000.sql")}\n${lerArq("docs/auditoria/rollback-20261107080000.sql")}\n${lerArq("docs/auditoria/rollback-20261107070000.sql")}\n${lerArq("docs/auditoria/rollback-20261026030000.sql")}\n${lerArq("docs/auditoria/rollback-20261026010000.sql")}`;
+-  const REFAZ_47 = `${lerArq("supabase/migrations/20261026010000_lote47a_leitura_por_papel.sql")}\n${lerArq("supabase/migrations/20261026030000_lote47c_fecha_colunas.sql")}\n${lerArq("supabase/migrations/20261107070000_lote92_arquivar_esgotadas.sql")}\n${lerArq("supabase/migrations/20261107080000_lote96_balcao.sql")}\n${lerArq("supabase/migrations/20261108010000_lote98_indices_e_rotinas.sql")}\n${lerArq("supabase/migrations/20261108020000_lote100_marca_da_loja.sql")}\n${lerArq("supabase/migrations/20261108030000_lote102_mensagens_menu_novo.sql")}\n${lerArq("supabase/migrations/20261110010000_lote103_real_com_milhar.sql")}\n${lerArq("supabase/migrations/20261112050000_lote94_backup_fora.sql")}\n${lerArq("supabase/migrations/20261112060000_saas03_politicas_rapidas_e_indices.sql")}\n${lerArq("supabase/migrations/20261112070000_saas08_inadimplencia_progressiva.sql")}\n${lerArq("supabase/migrations/20261122010000_au10b_caixa_despesa.sql")}\n${lerArq("supabase/migrations/20261120040000_site_l27_textos_e_meses_previstos.sql")}\n${lerArq("supabase/migrations/20261116010000_saas06_modulos.sql")}\n${lerArq("supabase/migrations/20261124010000_pizzalia_m02_cardapio.sql")}\n${lerArq("supabase/migrations/20261125010000_pizzalia_m03_pedido_link.sql")}\n${lerArq("supabase/migrations/20261126010000_pizzalia_m07_crm.sql")}\n${lerArq("supabase/migrations/20261127010000_pizzalia_m12_fiscal.sql")}\n${lerArq("supabase/migrations/20261128010000_pizzalia_m04_fila.sql")}\n${lerArq("supabase/migrations/20261129010000_pizzalia_pix_link.sql")}\n${lerArq("supabase/migrations/20261130010000_pizzalia_backup_modulos.sql")}\n${lerArq("supabase/migrations/20261202010000_pedepizza_m08_resumo.sql")}\n${lerArq("supabase/migrations/20261202020000_pedepizza_clientes_insights_importacao.sql")}\n${lerArq("supabase/migrations/20261202040000_pedepizza_f10_seguranca.sql")}\n${lerArq("supabase/migrations/20261203020000_pedepizza_l_limites_do_segmento.sql")}`; // Pede Pizza L · troca clientes_o_que_sabemos: sai primeiro e volta por último; // Pede Pizza · clientes: reescreve o motor do CRM (M07): sai primeiro e volta por último; Pede Pizza M08 · usa o motor do CRM (M07): sai logo depois dos clientes e volta logo antes deles; // Pizzalia M12 · usa os módulos (item 6), a referência (4i) e a gestão (item 8): sai primeiro e volta por último; Pizzalia M07 · usa o link de pedidos do M03, a trava da gestão do item 8 e a do módulo do item 6: sai antes de todos e volta por último // Pizzalia M03 · usa o cardápio do M02: sai antes dele e volta depois // Pizzalia M02 · usa a trava da gestão do item 8: sai antes de todos e volta por último; SaaS item 8 · volta por último; lote 103 · reescreve a troca e o Ouro próximo: sai primeiro e volta por último; SaaS item 6 · põe a trava do módulo em 25 funções (100, 98…): sai antes de todos e volta depois deles
++  const DESFAZ_47 = `${lerArq("docs/auditoria/rollback-20261206010000.sql")}\n${lerArq("docs/auditoria/rollback-20261203020000.sql")}\n${lerArq("docs/auditoria/rollback-20261202040000.sql")}\n${lerArq("docs/auditoria/rollback-20261202020000.sql")}\n${lerArq("docs/auditoria/rollback-20261202010000.sql")}\n${lerArq("docs/auditoria/rollback-20261130010000.sql")}\n${lerArq("docs/auditoria/rollback-20261129010000.sql")}\n${lerArq("docs/auditoria/rollback-20261128010000.sql")}\n${lerArq("docs/auditoria/rollback-20261127010000.sql")}\n${lerArq("docs/auditoria/rollback-20261126010000.sql")}\n${lerArq("docs/auditoria/rollback-20261125010000.sql")}\n${lerArq("docs/auditoria/rollback-20261124010000.sql")}\n${lerArq("docs/auditoria/rollback-20261116010000.sql")}\n${lerArq("docs/auditoria/rollback-20261120040000.sql")}\n${lerArq("docs/auditoria/rollback-20261122010000.sql")}\n${lerArq("docs/auditoria/rollback-20261112070000.sql")}\n${lerArq("docs/auditoria/rollback-20261112060000.sql")}\n${lerArq("docs/auditoria/rollback-20261112050000.sql")}\n${lerArq("docs/auditoria/rollback-20261110010000.sql")}\n${lerArq("docs/auditoria/rollback-20261108030000.sql")}\n${lerArq("docs/auditoria/rollback-20261108020000.sql")}\n${lerArq("docs/auditoria/rollback-20261108010000.sql")}\n${lerArq("docs/auditoria/rollback-20261107080000.sql")}\n${lerArq("docs/auditoria/rollback-20261107070000.sql")}\n${lerArq("docs/auditoria/rollback-20261026030000.sql")}\n${lerArq("docs/auditoria/rollback-20261026010000.sql")}`;
++  const REFAZ_47 = `${lerArq("supabase/migrations/20261026010000_lote47a_leitura_por_papel.sql")}\n${lerArq("supabase/migrations/20261026030000_lote47c_fecha_colunas.sql")}\n${lerArq("supabase/migrations/20261107070000_lote92_arquivar_esgotadas.sql")}\n${lerArq("supabase/migrations/20261107080000_lote96_balcao.sql")}\n${lerArq("supabase/migrations/20261108010000_lote98_indices_e_rotinas.sql")}\n${lerArq("supabase/migrations/20261108020000_lote100_marca_da_loja.sql")}\n${lerArq("supabase/migrations/20261108030000_lote102_mensagens_menu_novo.sql")}\n${lerArq("supabase/migrations/20261110010000_lote103_real_com_milhar.sql")}\n${lerArq("supabase/migrations/20261112050000_lote94_backup_fora.sql")}\n${lerArq("supabase/migrations/20261112060000_saas03_politicas_rapidas_e_indices.sql")}\n${lerArq("supabase/migrations/20261112070000_saas08_inadimplencia_progressiva.sql")}\n${lerArq("supabase/migrations/20261122010000_au10b_caixa_despesa.sql")}\n${lerArq("supabase/migrations/20261120040000_site_l27_textos_e_meses_previstos.sql")}\n${lerArq("supabase/migrations/20261116010000_saas06_modulos.sql")}\n${lerArq("supabase/migrations/20261124010000_pizzalia_m02_cardapio.sql")}\n${lerArq("supabase/migrations/20261125010000_pizzalia_m03_pedido_link.sql")}\n${lerArq("supabase/migrations/20261126010000_pizzalia_m07_crm.sql")}\n${lerArq("supabase/migrations/20261127010000_pizzalia_m12_fiscal.sql")}\n${lerArq("supabase/migrations/20261128010000_pizzalia_m04_fila.sql")}\n${lerArq("supabase/migrations/20261129010000_pizzalia_pix_link.sql")}\n${lerArq("supabase/migrations/20261130010000_pizzalia_backup_modulos.sql")}\n${lerArq("supabase/migrations/20261202010000_pedepizza_m08_resumo.sql")}\n${lerArq("supabase/migrations/20261202020000_pedepizza_clientes_insights_importacao.sql")}\n${lerArq("supabase/migrations/20261202040000_pedepizza_f10_seguranca.sql")}\n${lerArq("supabase/migrations/20261203020000_pedepizza_l_limites_do_segmento.sql")}\n${lerArq("supabase/migrations/20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql")}`; // Pede Pizza F10-R04 · troca backup_modulos_antes (da 20261130010000): sai primeiro e volta por último; // Pede Pizza L · troca clientes_o_que_sabemos: sai primeiro e volta por último; // Pede Pizza · clientes: reescreve o motor do CRM (M07): sai primeiro e volta por último; Pede Pizza M08 · usa o motor do CRM (M07): sai logo depois dos clientes e volta logo antes deles; // Pizzalia M12 · usa os módulos (item 6), a referência (4i) e a gestão (item 8): sai primeiro e volta por último; Pizzalia M07 · usa o link de pedidos do M03, a trava da gestão do item 8 e a do módulo do item 6: sai antes de todos e volta por último // Pizzalia M03 · usa o cardápio do M02: sai antes dele e volta depois // Pizzalia M02 · usa a trava da gestão do item 8: sai antes de todos e volta por último; SaaS item 8 · volta por último; lote 103 · reescreve a troca e o Ouro próximo: sai primeiro e volta por último; SaaS item 6 · põe a trava do módulo em 25 funções (100, 98…): sai antes de todos e volta depois deles
+ 
+   const venda2Vestidos = vendaSql({
+     chave: "t-venda", bruto: 200,
+@@ -1615,7 +1615,7 @@ INSERT INTO auth.mfa_factors (user_id, status, factor_type) VALUES ('${DONA}', '
+     // lote 90 remenda a trava do 38 (a conta presa à troca): a base "sem o 38" também fica sem o 90 (e sem o 91, que exige o 90, e o 92, que exige o 91)
+     const base = await novaBase({ sem: ["20261116010000_saas06_modulos.sql" /* SaaS item 6 · confere o md5 das 25 funções: sai junto */, "20261013010000_lote38_compras_e_contas_de_venda.sql", "20261107050000_lote90_troca_de_presente.sql",
+       "20261107060000_lote91_frase_loja_fechada.sql", "20261107070000_lote92_arquivar_esgotadas.sql",
+-      "20261107080000_lote96_balcao.sql", "20261122010000_au10b_caixa_despesa.sql", "20261108010000_lote98_indices_e_rotinas.sql", "20261108020000_lote100_marca_da_loja.sql", "20261112060000_saas03_politicas_rapidas_e_indices.sql", "20261112070000_saas08_inadimplencia_progressiva.sql", "20261124010000_pizzalia_m02_cardapio.sql" /* Pizzalia M02 · usa a trava da gestão do item 8: sai junto */, "20261125010000_pizzalia_m03_pedido_link.sql" /* Pizzalia M03 · usa o cardápio: sai junto */, "20261126010000_pizzalia_m07_crm.sql" /* Pizzalia M07 · usa a trava da gestão do item 8, a do módulo do item 6 e o link de pedidos do M03: sai junto */, "20261127010000_pizzalia_m12_fiscal.sql" /* Pizzalia M12 · usa os módulos e a gestão: sai junto */, "20261128010000_pizzalia_m04_fila.sql" /* Pizzalia M04 · usa o pedido do M03: sai junto */, "20261129010000_pizzalia_pix_link.sql" /* Pix no link · usa a fila do M04: sai junto */, "20261130010000_pizzalia_backup_modulos.sql" /* Pizzalia · o backup dos módulos exige o M02, o M03, o M07, o M12 e o M04: sai junto */, "20261202010000_pedepizza_m08_resumo.sql" /* Pede Pizza M08 · usa o motor do CRM (M07): sai junto */, "20261202020000_pedepizza_clientes_insights_importacao.sql" /* Pede Pizza · clientes: o motor do CRM passa a ler as métricas novas (exige o M07): sai junto */, "20261202040000_pedepizza_f10_seguranca.sql" /* Pede Pizza F10 · põe a trava do 2º fator nas rotinas destes lotes: sai junto */, "20261203020000_pedepizza_l_limites_do_segmento.sql" /* Pede Pizza L · troca clientes_o_que_sabemos (da 20261202020000): sai junto */] /* lotes 96 e 98 · exigem o 92: saem junto; lote 100 · exige o 96; SAAS 03 · exige o 96 (índice em recebimentos_fiado): sai junto; SaaS item 8 · exige o 100 */ });
++      "20261107080000_lote96_balcao.sql", "20261122010000_au10b_caixa_despesa.sql", "20261108010000_lote98_indices_e_rotinas.sql", "20261108020000_lote100_marca_da_loja.sql", "20261112060000_saas03_politicas_rapidas_e_indices.sql", "20261112070000_saas08_inadimplencia_progressiva.sql", "20261124010000_pizzalia_m02_cardapio.sql" /* Pizzalia M02 · usa a trava da gestão do item 8: sai junto */, "20261125010000_pizzalia_m03_pedido_link.sql" /* Pizzalia M03 · usa o cardápio: sai junto */, "20261126010000_pizzalia_m07_crm.sql" /* Pizzalia M07 · usa a trava da gestão do item 8, a do módulo do item 6 e o link de pedidos do M03: sai junto */, "20261127010000_pizzalia_m12_fiscal.sql" /* Pizzalia M12 · usa os módulos e a gestão: sai junto */, "20261128010000_pizzalia_m04_fila.sql" /* Pizzalia M04 · usa o pedido do M03: sai junto */, "20261129010000_pizzalia_pix_link.sql" /* Pix no link · usa a fila do M04: sai junto */, "20261130010000_pizzalia_backup_modulos.sql" /* Pizzalia · o backup dos módulos exige o M02, o M03, o M07, o M12 e o M04: sai junto */, "20261202010000_pedepizza_m08_resumo.sql" /* Pede Pizza M08 · usa o motor do CRM (M07): sai junto */, "20261202020000_pedepizza_clientes_insights_importacao.sql" /* Pede Pizza · clientes: o motor do CRM passa a ler as métricas novas (exige o M07): sai junto */, "20261202040000_pedepizza_f10_seguranca.sql" /* Pede Pizza F10 · põe a trava do 2º fator nas rotinas destes lotes: sai junto */, "20261203020000_pedepizza_l_limites_do_segmento.sql" /* Pede Pizza L · troca clientes_o_que_sabemos (da 20261202020000): sai junto */, "20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql" /* Pede Pizza F10-R04 · troca backup_modulos_antes (da 20261130010000): sai junto */] /* lotes 96 e 98 · exigem o 92: saem junto; lote 100 · exige o 96; SAAS 03 · exige o 96 (índice em recebimentos_fiado): sai junto; SaaS item 8 · exige o 100 */ });
+     let antes: Linha;
+     try { antes = base.json<Linha>(`SELECT ${foto};`); } finally { base.drop(); }
+     expect(r.sem).toEqual(antes); // a reversão volta EXATAMENTE ao banco sem o lote (rotina, permissões e gatilhos)
+@@ -1876,7 +1876,7 @@ INSERT INTO auth.mfa_factors (user_id, status, factor_type) VALUES ('${DONA}', '
+     const base = await novaBase({ sem: ["20261116010000_saas06_modulos.sql" /* SaaS item 6 · confere o md5 das 25 funções: sai junto */, MIG, "20261026010000_lote47a_leitura_por_papel.sql", "20261026030000_lote47c_fecha_colunas.sql", "20261107070000_lote92_arquivar_esgotadas.sql", "20261107080000_lote96_balcao.sql", "20261122010000_au10b_caixa_despesa.sql", "20261108010000_lote98_indices_e_rotinas.sql", "20261108020000_lote100_marca_da_loja.sql", "20261108030000_lote102_mensagens_menu_novo.sql", "20261110010000_lote103_real_com_milhar.sql", "20261112050000_lote94_backup_fora.sql", "20261112060000_saas03_politicas_rapidas_e_indices.sql", "20261112070000_saas08_inadimplencia_progressiva.sql",
+       // SITE-L-27 · troca o gatilho do pagamento (lote 102) e o aviso da mensalidade (SaaS item 8): fica de fora junto com eles
+       "20261120040000_site_l27_textos_e_meses_previstos.sql",
+-      "20261124010000_pizzalia_m02_cardapio.sql" /* Pizzalia M02 · usa a trava da gestão do item 8: sai junto */, "20261125010000_pizzalia_m03_pedido_link.sql" /* Pizzalia M03 · usa o cardápio: sai junto */, "20261126010000_pizzalia_m07_crm.sql" /* Pizzalia M07 · usa a trava da gestão do item 8, a do módulo do item 6 e o link de pedidos do M03: sai junto */, "20261127010000_pizzalia_m12_fiscal.sql" /* Pizzalia M12 · usa os módulos e a gestão: sai junto */, "20261128010000_pizzalia_m04_fila.sql" /* Pizzalia M04 · usa o pedido do M03: sai junto */, "20261129010000_pizzalia_pix_link.sql" /* Pix no link · usa a fila do M04: sai junto */, "20261130010000_pizzalia_backup_modulos.sql" /* Pizzalia · o backup dos módulos exige o M02, o M03, o M07, o M12 e o M04: sai junto */, "20261202010000_pedepizza_m08_resumo.sql" /* Pede Pizza M08 · usa o motor do CRM (M07): sai junto */, "20261202020000_pedepizza_clientes_insights_importacao.sql" /* Pede Pizza · clientes: o motor do CRM passa a ler as métricas novas (exige o M07): sai junto */, "20261202040000_pedepizza_f10_seguranca.sql" /* Pede Pizza F10 · põe a trava do 2º fator nas rotinas destes lotes: sai junto */, "20261203020000_pedepizza_l_limites_do_segmento.sql" /* Pede Pizza L · troca clientes_o_que_sabemos (da 20261202020000): sai junto */] });
++      "20261124010000_pizzalia_m02_cardapio.sql" /* Pizzalia M02 · usa a trava da gestão do item 8: sai junto */, "20261125010000_pizzalia_m03_pedido_link.sql" /* Pizzalia M03 · usa o cardápio: sai junto */, "20261126010000_pizzalia_m07_crm.sql" /* Pizzalia M07 · usa a trava da gestão do item 8, a do módulo do item 6 e o link de pedidos do M03: sai junto */, "20261127010000_pizzalia_m12_fiscal.sql" /* Pizzalia M12 · usa os módulos e a gestão: sai junto */, "20261128010000_pizzalia_m04_fila.sql" /* Pizzalia M04 · usa o pedido do M03: sai junto */, "20261129010000_pizzalia_pix_link.sql" /* Pix no link · usa a fila do M04: sai junto */, "20261130010000_pizzalia_backup_modulos.sql" /* Pizzalia · o backup dos módulos exige o M02, o M03, o M07, o M12 e o M04: sai junto */, "20261202010000_pedepizza_m08_resumo.sql" /* Pede Pizza M08 · usa o motor do CRM (M07): sai junto */, "20261202020000_pedepizza_clientes_insights_importacao.sql" /* Pede Pizza · clientes: o motor do CRM passa a ler as métricas novas (exige o M07): sai junto */, "20261202040000_pedepizza_f10_seguranca.sql" /* Pede Pizza F10 · põe a trava do 2º fator nas rotinas destes lotes: sai junto */, "20261203020000_pedepizza_l_limites_do_segmento.sql" /* Pede Pizza L · troca clientes_o_que_sabemos (da 20261202020000): sai junto */, "20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql" /* Pede Pizza F10-R04 · troca backup_modulos_antes (da 20261130010000): sai junto */] });
+     let antes: Linha;
+     try { antes = base.json<Linha>(`SELECT ${foto};`); } finally { base.drop(); }
+     expect(r.sem).toEqual(antes); // volta EXATAMENTE ao banco sem o lote (rotinas, permissões, visão, opções)
+@@ -2112,7 +2112,7 @@ INSERT INTO auth.mfa_factors (user_id, status, factor_type) VALUES ('${DONA}', '
+       SELECT json_build_object('com', (SELECT f FROM com), 'sem', (SELECT f FROM sem), 'de_novo', ${foto});`);
+     const base = await novaBase({ sem: ["20261116010000_saas06_modulos.sql" /* SaaS item 6 · confere o md5 das 25 funções: sai junto */, "20261013020000_lote40_troca_fiado_abate_divida.sql", "20261107050000_lote90_troca_de_presente.sql",
+       "20261107060000_lote91_frase_loja_fechada.sql", "20261107070000_lote92_arquivar_esgotadas.sql",
+-      "20261107080000_lote96_balcao.sql", "20261122010000_au10b_caixa_despesa.sql", "20261108010000_lote98_indices_e_rotinas.sql", "20261108020000_lote100_marca_da_loja.sql", "20261110010000_lote103_real_com_milhar.sql", "20261112050000_lote94_backup_fora.sql", "20261112060000_saas03_politicas_rapidas_e_indices.sql", "20261112070000_saas08_inadimplencia_progressiva.sql", "20261124010000_pizzalia_m02_cardapio.sql" /* Pizzalia M02 · usa a trava da gestão do item 8: sai junto */, "20261125010000_pizzalia_m03_pedido_link.sql" /* Pizzalia M03 · usa o cardápio: sai junto */, "20261126010000_pizzalia_m07_crm.sql" /* Pizzalia M07 · usa a trava da gestão do item 8, a do módulo do item 6 e o link de pedidos do M03: sai junto */, "20261127010000_pizzalia_m12_fiscal.sql" /* Pizzalia M12 · usa os módulos e a gestão: sai junto */, "20261128010000_pizzalia_m04_fila.sql" /* Pizzalia M04 · usa o pedido do M03: sai junto */, "20261129010000_pizzalia_pix_link.sql" /* Pix no link · usa a fila do M04: sai junto */, "20261130010000_pizzalia_backup_modulos.sql" /* Pizzalia · o backup dos módulos exige o M02, o M03, o M07, o M12 e o M04: sai junto */, "20261202010000_pedepizza_m08_resumo.sql" /* Pede Pizza M08 · usa o motor do CRM (M07): sai junto */, "20261202020000_pedepizza_clientes_insights_importacao.sql" /* Pede Pizza · clientes: o motor do CRM passa a ler as métricas novas (exige o M07): sai junto */, "20261202040000_pedepizza_f10_seguranca.sql" /* Pede Pizza F10 · põe a trava do 2º fator nas rotinas destes lotes: sai junto */, "20261203020000_pedepizza_l_limites_do_segmento.sql" /* Pede Pizza L · troca clientes_o_que_sabemos (da 20261202020000): sai junto */] /* lote 103 · reescreve a troca; lotes 96 e 98 · exigem o 92: saem junto; lote 100 · exige o 96; SaaS item 8 · exige o 100 */ });
++      "20261107080000_lote96_balcao.sql", "20261122010000_au10b_caixa_despesa.sql", "20261108010000_lote98_indices_e_rotinas.sql", "20261108020000_lote100_marca_da_loja.sql", "20261110010000_lote103_real_com_milhar.sql", "20261112050000_lote94_backup_fora.sql", "20261112060000_saas03_politicas_rapidas_e_indices.sql", "20261112070000_saas08_inadimplencia_progressiva.sql", "20261124010000_pizzalia_m02_cardapio.sql" /* Pizzalia M02 · usa a trava da gestão do item 8: sai junto */, "20261125010000_pizzalia_m03_pedido_link.sql" /* Pizzalia M03 · usa o cardápio: sai junto */, "20261126010000_pizzalia_m07_crm.sql" /* Pizzalia M07 · usa a trava da gestão do item 8, a do módulo do item 6 e o link de pedidos do M03: sai junto */, "20261127010000_pizzalia_m12_fiscal.sql" /* Pizzalia M12 · usa os módulos e a gestão: sai junto */, "20261128010000_pizzalia_m04_fila.sql" /* Pizzalia M04 · usa o pedido do M03: sai junto */, "20261129010000_pizzalia_pix_link.sql" /* Pix no link · usa a fila do M04: sai junto */, "20261130010000_pizzalia_backup_modulos.sql" /* Pizzalia · o backup dos módulos exige o M02, o M03, o M07, o M12 e o M04: sai junto */, "20261202010000_pedepizza_m08_resumo.sql" /* Pede Pizza M08 · usa o motor do CRM (M07): sai junto */, "20261202020000_pedepizza_clientes_insights_importacao.sql" /* Pede Pizza · clientes: o motor do CRM passa a ler as métricas novas (exige o M07): sai junto */, "20261202040000_pedepizza_f10_seguranca.sql" /* Pede Pizza F10 · põe a trava do 2º fator nas rotinas destes lotes: sai junto */, "20261203020000_pedepizza_l_limites_do_segmento.sql" /* Pede Pizza L · troca clientes_o_que_sabemos (da 20261202020000): sai junto */, "20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql" /* Pede Pizza F10-R04 · troca backup_modulos_antes (da 20261130010000): sai junto */] /* lote 103 · reescreve a troca; lotes 96 e 98 · exigem o 92: saem junto; lote 100 · exige o 96; SaaS item 8 · exige o 100 */ });
+     let antes: Linha;
+     try { antes = base.json<Linha>(`SELECT ${foto};`); } finally { base.drop(); }
+     expect(r.sem).toEqual(antes); // volta EXATAMENTE ao banco sem o lote
+diff --git a/src/__tests__/sql/pedepizza-f10-r04-restauracao-preserva-data.test.ts b/src/__tests__/sql/pedepizza-f10-r04-restauracao-preserva-data.test.ts
+new file mode 100644
+index 0000000..b600ba0
+--- /dev/null
++++ b/src/__tests__/sql/pedepizza-f10-r04-restauracao-preserva-data.test.ts
+@@ -0,0 +1,115 @@
++// Pede Pizza F10-R04 · a restauração preserva o `updated_at` — migração 20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql.
++//  · falha antes, passa depois: a dona restaura o próprio arquivo; SEM a migração, as linhas de vendas (e das outras tabelas com o
++//    gatilho genérico que a restauração atualiza) voltam com a hora da restauração; COM ela, voltam com a data do arquivo;
++//  · fora da restauração nada muda: um UPDATE comum continua marcando a hora (nas duas bases), e um sinal com outro número de transação
++//    não vale;
++//  · rodar de novo não muda nada; a reversão volta ao comportamento anterior.
++import { describe, it, expect, beforeAll, afterAll } from "vitest";
++import fs from "node:fs";
++import path from "node:path";
++import { criarBanco, comoLogado, SQL_TESTS_ENABLED, DONA, type TestDb } from "./harness";
++import { BACKUP_TABLE_FIELDS } from "../../../supabase/functions/_shared/backup-schema";
++
++type Obj = Record<string, unknown>;
++const ROOT = path.resolve(__dirname, "../../..");
++const NOME = "20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql";
++const MIG = fs.readFileSync(path.join(ROOT, "supabase/migrations", NOME), "utf8");
++const REV = fs.readFileSync(path.join(ROOT, "docs/auditoria/rollback-20261206010000.sql"), "utf8");
++
++/** As tabelas do arquivo com `updated_at` e o gatilho genérico (as do achado F10-R04 e as outras que existirem). */
++const TABELAS = ["sales", "fixed_expenses", "loyalty_partners", "loyalty_rewards", "purchases", "customers", "products", "accounts_payable"]
++  .filter((t) => BACKUP_TABLE_FIELDS[t]?.includes("updated_at"));
++
++const tabelaDoArquivo = (t: string) =>
++  `(SELECT COALESCE(jsonb_agg(to_jsonb(x) ORDER BY x.id), '[]'::jsonb) FROM (SELECT ${BACKUP_TABLE_FIELDS[t]} FROM public.${t} WHERE user_id = '${DONA}') x)`;
++const ARQUIVO = (() => {
++  const ts = Object.keys(BACKUP_TABLE_FIELDS);
++  const partes: string[] = [];
++  for (let i = 0; i < ts.length; i += 30) partes.push(`jsonb_build_object(${ts.slice(i, i + 30).map((t) => `'${t}', ${tabelaDoArquivo(t)}`).join(", ")})`);
++  return `jsonb_build_object('data', ${partes.join(" || ")})`;
++})();
++
++/** Quantas linhas de cada tabela voltaram com o `updated_at` DIFERENTE do arquivo, e quantas foram comparadas. */
++const DIFERENTES = `json_build_object(${TABELAS.map((t) => `'${t}', (SELECT json_build_object('linhas', count(*),
++  'diferentes', count(*) FILTER (WHERE x.updated_at IS DISTINCT FROM (r->>'updated_at')::timestamptz))
++  FROM jsonb_array_elements((SELECT p FROM arq)->'data'->'${t}') r JOIN public.${t} x ON x.id = (r->>'id')::uuid)`).join(", ")})`;
++
++const RESTAURA = `
++-- os dados da loja com datas de alteração antigas (como numa loja de verdade: nada mudou na última hora)
++DO $d$ BEGIN
++  SET LOCAL session_replication_role = replica;
++  ${TABELAS.map((t) => `UPDATE public.${t} SET updated_at = now() - interval '40 days' WHERE user_id = '${DONA}';`).join("\n  ")}
++  SET LOCAL session_replication_role = origin;
++END $d$;
++-- um módulo da pizzaria (cardápio): a categoria do arquivo, que hoje tem outro nome — a parte dos módulos a atualiza de propósito
++INSERT INTO public.cardapio_categorias (id, user_id, nome, created_at, updated_at)
++VALUES ('fb000000-0000-4000-8000-000000000404'::uuid, '${DONA}', 'Pizzas R04', now() - interval '50 days', now() - interval '50 days');
++CREATE TEMP TABLE arq AS SELECT ${ARQUIVO} AS p;
++GRANT SELECT ON arq TO PUBLIC;
++-- hoje ela tem outro nome, e a data antiga (sem o gatilho, para a data não ser "agora" antes da restauração)
++DO $o$ BEGIN
++  SET LOCAL session_replication_role = replica;
++  UPDATE public.cardapio_categorias SET nome = 'Pizzas R04 (mudou)', updated_at = now() - interval '50 days'
++   WHERE id = 'fb000000-0000-4000-8000-000000000404'::uuid;
++  SET LOCAL session_replication_role = origin;
++END $o$;
++${comoLogado(DONA)}
++CREATE TEMP TABLE rel AS SELECT public.restore_backup_atomic('${DONA}', (SELECT p FROM pg_temp.arq)) AS r;
++RESET ROLE;
++SELECT set_config('request.jwt.claims', '', true);
++SELECT json_build_object('restaurou', (SELECT r IS NOT NULL FROM rel), 'tabelas', ${DIFERENTES},
++  'modulo', (SELECT json_build_object('nome', nome, 'agora', updated_at = now()) FROM public.cardapio_categorias
++              WHERE id = 'fb000000-0000-4000-8000-000000000404'::uuid));`;
++
++describe.skipIf(!SQL_TESTS_ENABLED)("F10-R04 · a restauração preserva o updated_at", () => {
++  let com: TestDb;
++  let sem: TestDb;
++  beforeAll(async () => {
++    [com, sem] = await Promise.all([criarBanco({ lojaB: true }), criarBanco({ lojaB: true, sem: [NOME] })]);
++  }, 300_000);
++  afterAll(() => { com?.drop(); sem?.drop(); });
++
++  it("falha antes, passa depois: SEM a migração as linhas voltam com a hora da restauração; COM ela, com a data do arquivo", async () => {
++    const [a, b] = await Promise.all([com.jsonAsync<{ restaurou: boolean; tabelas: Record<string, { linhas: number; diferentes: number }> }>(RESTAURA),
++      sem.jsonAsync<{ restaurou: boolean; tabelas: Record<string, { linhas: number; diferentes: number }> }>(RESTAURA)]);
++    expect(a.restaurou).toBe(true);
++    expect(b.restaurou).toBe(true);
++    expect(b.tabelas.sales.linhas).toBeGreaterThan(0);
++    expect(b.tabelas.sales.diferentes).toBeGreaterThan(0); // o defeito: a venda volta "alterada agora"
++    for (const [t, v] of Object.entries(a.tabelas)) {
++      expect(v.linhas, t).toBe(b.tabelas[t].linhas);
++      expect(v.diferentes, t).toBe(0);                     // a correção: nenhuma linha com data diferente do arquivo
++    }
++    // a parte dos módulos (conferência cega R04): a linha que ela atualiza de propósito volta ao arquivo e marca a hora atual
++    for (const r of [a, b] as Array<{ modulo: { nome: string; agora: boolean } }>) expect(r.modulo).toEqual({ nome: "Pizzas R04", agora: true });
++  }, 300_000);
++
++  it("fora da restauração nada muda: o UPDATE comum marca a hora; sinal de outra transação não vale", async () => {
++    const CONSULTA = `
++      UPDATE public.sales SET updated_at = now() - interval '9 days' WHERE user_id = '${DONA}';
++      UPDATE public.sales SET notes = coalesce(notes, '') || ' r04' WHERE user_id = '${DONA}';
++      CREATE TEMP TABLE comum AS SELECT bool_and(updated_at = now()) AS ok, count(*) AS n FROM public.sales WHERE user_id = '${DONA}';
++      UPDATE public.sales SET updated_at = now() - interval '9 days' WHERE user_id = '${DONA}';
++      SELECT set_config('mf.restauracao_carimbo', '123', true);
++      UPDATE public.sales SET notes = coalesce(notes, '') || ' r04b' WHERE user_id = '${DONA}';
++      SELECT json_build_object('comum', (SELECT ok FROM comum), 'n', (SELECT n FROM comum),
++        'outro_sinal', (SELECT bool_and(updated_at = now()) FROM public.sales WHERE user_id = '${DONA}'));`;
++    const [a, b] = await Promise.all([com.jsonAsync<Obj>(CONSULTA), sem.jsonAsync<Obj>(CONSULTA)]);
++    expect(Number(a.n)).toBeGreaterThan(0);
++    expect(a).toEqual(b);
++    expect(a.comum).toBe(true);
++    expect(a.outro_sinal).toBe(true);
++  }, 120_000);
++
++  it("rodar de novo não muda nada; a reversão volta ao comportamento anterior; dono e permissões iguais", async () => {
++    const ATRIB = `(SELECT json_agg(json_build_object('f', p.oid::regprocedure::text, 'dono', pg_get_userbyid(p.proowner),
++      'acl', coalesce(p.proacl::text, '-'), 'definer', p.prosecdef, 'cfg', p.proconfig) ORDER BY p.oid::regprocedure::text)
++      FROM pg_proc p WHERE p.oid IN ('public.update_updated_at()'::regprocedure, 'public.backup_modulos_antes(uuid,jsonb)'::regprocedure))`;
++    const [a, b] = await Promise.all([com.jsonAsync<Obj>(`${MIG}\nSELECT json_build_object('atrib', ${ATRIB});`),
++      sem.jsonAsync<Obj>(`SELECT json_build_object('atrib', ${ATRIB});`)]);
++    expect(a.atrib).toEqual(b.atrib);
++    const v = await com.jsonAsync<{ restaurou: boolean; tabelas: Record<string, { diferentes: number }> }>(`${REV}\n${RESTAURA}`);
++    expect(v.restaurou).toBe(true);
++    expect(v.tabelas.sales.diferentes).toBeGreaterThan(0);
++  }, 300_000);
++});
+diff --git a/src/__tests__/sql/pizzalia-backup-modulos.test.ts b/src/__tests__/sql/pizzalia-backup-modulos.test.ts
+index ce810ec..7eb4231 100644
+--- a/src/__tests__/sql/pizzalia-backup-modulos.test.ts
++++ b/src/__tests__/sql/pizzalia-backup-modulos.test.ts
+@@ -27,6 +27,9 @@ const ROOT = path.resolve(__dirname, "../../..");
+ const NOME_MIG = "20261130010000_pizzalia_backup_modulos.sql";
+ const MIG = fs.readFileSync(path.join(ROOT, "supabase/migrations", NOME_MIG), "utf8");
+ const REV = fs.readFileSync(path.join(ROOT, "docs/auditoria/rollback-20261130010000.sql"), "utf8");
++// Pede Pizza F10-R04 (20261206010000) · troca backup_modulos_antes: sai junto da base SEM, e é desfeita antes da ida e volta
++const NOME_R04 = "20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql";
++const REV_R04 = fs.readFileSync(path.join(ROOT, "docs/auditoria/rollback-20261206010000.sql"), "utf8");
+ 
+ /** As 22 tabelas dos módulos, na ordem do arquivo (pai antes de filho). */
+ const MODULOS = [
+@@ -424,7 +427,7 @@ describe.skipIf(!SQL_TESTS_ENABLED)("Pizzalia · backup dos módulos (3.14.0) e
+ 
+   describe("antes e depois da migração (base SEM a migração 20261130010000)", () => {
+     let sem: TestDb;
+-    beforeAll(async () => { sem = await criarBanco({ lojaB: true, sem: [NOME_MIG] }); }, 300_000);
++    beforeAll(async () => { sem = await criarBanco({ lojaB: true, sem: [NOME_MIG, NOME_R04] }); }, 300_000);
+     afterAll(() => sem?.drop());
+ 
+     it("falha antes, passa depois: sem a migração, a pizzaria com pedido concluído não restaura (a chave do pedido para a venda derruba tudo) e o arquivo antigo apaga as autorizações do CRM", async () => {
+@@ -457,6 +460,7 @@ describe.skipIf(!SQL_TESTS_ENABLED)("Pizzalia · backup dos módulos (3.14.0) e
+                      || (SELECT condeferrable::text FROM pg_constraint WHERE conrelid = 'public.pedidos'::regclass AND conname = 'pedidos_venda_id_fkey'))`;
+       const semMig = await sem.jsonAsync<Obj>(`SELECT json_build_object('v', (${FOTO}));`);
+       const r = await db.txAsync(`
++        ${REV_R04}
+         CREATE TEMP TABLE foto (k text, v text);
+         INSERT INTO foto SELECT 'antes', (${FOTO});
+         ${MIG}
+diff --git a/src/__tests__/sql/pizzalia-m12-fiscal.test.ts b/src/__tests__/sql/pizzalia-m12-fiscal.test.ts
+index aabad96..04dbeba 100644
+--- a/src/__tests__/sql/pizzalia-m12-fiscal.test.ts
++++ b/src/__tests__/sql/pizzalia-m12-fiscal.test.ts
+@@ -29,6 +29,9 @@ const REV_BKP = fs.readFileSync(path.join(ROOT, "docs/auditoria/rollback-2026113
+ // Pede Pizza F10 · mexe nas permissões e regras das 3 tabelas: fica de fora da base de antes e sai antes de tudo (a foto "com" é sem ele)
+ const F10 = "20261202040000_pedepizza_f10_seguranca.sql";
+ const REV_F10 = fs.readFileSync(path.join(ROOT, "docs/auditoria/rollback-20261202040000.sql"), "utf8");
++// Pede Pizza F10-R04 (20261206010000) · troca backup_modulos_antes (do backup dos módulos): sai junto e é desfeita antes de todas
++const R04 = "20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql";
++const REV_R04 = fs.readFileSync(path.join(ROOT, "docs/auditoria/rollback-20261206010000.sql"), "utf8");
+ /** A foto da estrutura de public (rotinas, regras, restrições, tabelas, gatilhos, índices) e o catálogo de módulos. */
+ const FOTO = `SELECT jsonb_object_agg(k, v) FROM (
+   SELECT 'f:' || p.oid::regprocedure::text AS k, md5(pg_get_functiondef(p.oid) || coalesce(p.proacl::text, '-')) AS v FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace AND p.prokind = 'f'
+@@ -118,11 +121,12 @@ COMMIT;`);
+   const reserva = (loja: string, venda: string) => `public.fiscal_reservar_nota('${loja}', '${venda}', '${DONA}')`;
+ 
+   it("reversão: volta EXATAMENTE à base sem a migração; rodar a migração de novo dá igual (idempotente); com nota, a reversão recusa; 2ª reversão recusa", async () => {
+-    const [antes, com] = await Promise.all([criarBanco({ sem: [M12, BKP, F10] }), criarBanco()]);
++    const [antes, com] = await Promise.all([criarBanco({ sem: [M12, BKP, F10, R04] }), criarBanco()]);
+     try {
+       // as duas bases em paralelo; na MESMA base, um passo de cada vez (a reversão e a nota disputariam a trava das tabelas)
+       const [fa, r] = await Promise.all([antes.jsonAsync<Record<string, string>>(FOTO),
+         com.jsonAsync<{ com: Record<string, string>; duas: Record<string, string>; rev: Record<string, string>; de_novo: Record<string, string> }>(`
++          ${REV_R04}
+           ${REV_F10}
+           CREATE TEMP TABLE f (k text, v jsonb);
+           INSERT INTO f SELECT 'com', (${FOTO.replace(/;$/, "")});
+diff --git a/src/__tests__/sql/saas04-isolamento-conferencia.test.ts b/src/__tests__/sql/saas04-isolamento-conferencia.test.ts
+index a34103c..dfa5559 100644
+--- a/src/__tests__/sql/saas04-isolamento-conferencia.test.ts
++++ b/src/__tests__/sql/saas04-isolamento-conferencia.test.ts
+@@ -50,6 +50,9 @@ const REV_F10 = ler("docs/auditoria/rollback-20261202040000.sql");
+ // Pede Pizza L · troca clientes_o_que_sabemos (da 20261202020000): sai junto, e a reversão dele vem antes de todas
+ const LSEG = "20261203020000_pedepizza_l_limites_do_segmento.sql";
+ const REV_LSEG = ler("docs/auditoria/rollback-20261203020000.sql");
++// Pede Pizza F10-R04 · troca backup_modulos_antes (da 20261130010000): sai junto, e a reversão dele vem antes de todas
++const R04 = "20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql";
++const REV_R04 = ler("docs/auditoria/rollback-20261206010000.sql");
+ /** a pessoa em 2 lojas ganha o 2º vínculo: administradora na loja C (a dela); na B continua gerente (a loja ativa) */
+ const C_DELA = `INSERT INTO public.store_members (store_owner_id, member_user_id, papel) VALUES ('${LOJA_C}', '${DUAS_LOJAS}', 'admin');`;
+ const ultima = (out: string) => out.split("\n").filter((l) => l.trim() !== "").pop() ?? "";
+@@ -67,7 +70,7 @@ const FOTO = `SELECT jsonb_object_agg(k, v) FROM (
+ describe.skipIf(!SQL_TESTS_ENABLED)("SaaS item 4 · conferência cega C04P-02/03/05 (vínculo ativo, reversão, papel da loja ativa)", () => {
+   let antes: TestDb; let com: TestDb; let dbB: TestDb;
+   beforeAll(async () => {
+-    [antes, com, dbB] = await Promise.all([criarBanco({ sem: [L9, M02, M03, M07, M12, M04, PIX, BKP, M08, CLI, F10, LSEG] }), criarBanco(), criarBanco({ lojaB: true })]);
++    [antes, com, dbB] = await Promise.all([criarBanco({ sem: [L9, M02, M03, M07, M12, M04, PIX, BKP, M08, CLI, F10, LSEG, R04] }), criarBanco(), criarBanco({ lojaB: true })]);
+   }, 300_000);
+   afterAll(() => { for (const d of [antes, com, dbB]) d?.drop(); });
+ 
+@@ -89,6 +92,7 @@ describe.skipIf(!SQL_TESTS_ENABLED)("SaaS item 4 · conferência cega C04P-02/03
+   it("C04P-03 · reversão: volta à base sem a migração (rotinas pelo md5 + permissões, gatilhos, regras e índices); reaplicar dá igual; 2ª reversão recusa", async () => {
+     const [fa, r] = await Promise.all([antes.jsonAsync<Record<string, string>>(FOTO),
+       com.jsonAsync<{ com: Record<string, string>; rev: Record<string, string>; de_novo: Record<string, string> }>(`
++        ${REV_R04}
+         ${REV_LSEG}
+         ${REV_F10}
+         ${REV_CLI}
+@@ -116,7 +120,7 @@ describe.skipIf(!SQL_TESTS_ENABLED)("SaaS item 4 · conferência cega C04P-02/03
+     expect(mexidas.filter((k) => k.startsWith("f:"))).toEqual(["f:anonymize_customer(uuid)", "f:email_e_da_loja(uuid,text)", "f:tg_referencia_da_mesma_loja()"]);
+     expect(mexidas.filter((k) => k.startsWith("g:") && k.endsWith(".zz_referencia_da_mesma_loja")).length).toBe(34);
+     expect(mexidas.filter((k) => !k.startsWith("f:") && !k.endsWith(".zz_referencia_da_mesma_loja"))).toEqual([]);
+-    const duas = await com.txAsync(`${REV_LSEG}\n${REV_F10}\n${REV_CLI}\n${REV_M08}\n${REV_BKP}\n${REV_PIX}\n${REV_M04}\n${REV_M12}\n${REV_M07}\n${REV_M03}\n${REV_M02}\n${REV}\n${REV}`);
++    const duas = await com.txAsync(`${REV_R04}\n${REV_LSEG}\n${REV_F10}\n${REV_CLI}\n${REV_M08}\n${REV_BKP}\n${REV_PIX}\n${REV_M04}\n${REV_M12}\n${REV_M07}\n${REV_M03}\n${REV_M02}\n${REV}\n${REV}`);
+     expect(duas.err).toMatch(/reversão do SaaS item 4: a migração não está aplicada — nada foi feito/);
+   }, 120_000);
+ 
+diff --git a/supabase/migrations/20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql b/supabase/migrations/20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql
+new file mode 100644
+index 0000000..66d7805
+--- /dev/null
++++ b/supabase/migrations/20261206010000_pedepizza_f10_r04_restauracao_preserva_data.sql
+@@ -0,0 +1,66 @@
++-- Pede Pizza F10-R04 (P3; 06/12/2026) · a restauração do backup não preserva o `updated_at` (docs/qa/F10_BACKUP_E_CARGA.md §3.3).
++--
++-- O QUE ACONTECE: restore_backup_atomic grava cada linha com o `updated_at` do arquivo, mas logo depois ATUALIZA várias delas (o número
++-- da venda, ligações entre tabelas…). O gatilho genérico update_updated_at (47 gatilhos) troca a data pela hora da restauração: vendas,
++-- despesas fixas, parceiros e prêmios do Clube e compras voltam todos com "alterado agora" — o histórico de quando cada coisa mudou se
++-- perde, e o ensaio F10 acusou a diferença em 5 tabelas.
++-- O QUE MUDA:
++--   1. backup_modulos_antes (chamada pela restauração ANTES de apagar e gravar) liga um sinal que vale só nesta transação:
++--      mf.restauracao_carimbo = o número da transação (o mesmo padrão do sinal mf.restauracao_loja do lote 82 / 20261130010000);
++--   2. update_updated_at mantém a data que a linha já tem quando o sinal é o da transação corrente E a restauração ainda não chegou à
++--      parte dos módulos (backup_modulos_depois liga mf.restauracao_loja no começo: ali as mudanças de propósito marcam a hora atual,
++--      como o comentário do modo "atualiza" de 20261130010000 espera). Fora da restauração, tudo como antes: `updated_at = now()`.
++-- O sinal não é desligado de propósito: a restauração é o último comando da transação (a edge restaurar-backup e a chamada direta),
++-- e ele some no fim dela. Nada mais muda: mesmas assinaturas, donos, permissões e atributos (SECURITY DEFINER do gatilho).
++-- Idempotente. Reversão: docs/auditoria/rollback-20261206010000.sql.
++SET LOCAL lock_timeout = '5s';
++
++DO $r04$
++BEGIN
++  IF to_regprocedure('public.update_updated_at()') IS NULL THEN
++    RAISE EXCEPTION 'F10-R04: falta update_updated_at() — nada foi feito';
++  END IF;
++END $r04$;
++
++CREATE OR REPLACE FUNCTION public.update_updated_at()
++ RETURNS trigger
++ LANGUAGE plpgsql
++ SECURITY DEFINER
++ SET search_path TO 'public'
++AS $function$
++BEGIN
++  -- F10-R04 · durante a parte principal da restauração do backup (sinal desta transação), a linha fica com a data que tem (a do
++  -- arquivo). Na parte dos módulos (backup_modulos_depois liga mf.restauracao_loja), a restauração muda linhas de hoje de propósito
++  -- (modo "atualiza", desativar o que nasceu depois, cadastro fiscal): ali a hora volta a ser a de agora.
++  IF coalesce(current_setting('mf.restauracao_carimbo', true), '') = pg_current_xact_id()::text
++     AND coalesce(current_setting('mf.restauracao_loja', true), '') IS DISTINCT FROM pg_current_xact_id()::text THEN
++    RETURN NEW;
++  END IF;
++  NEW.updated_at = now();
++  RETURN NEW;
++END;
++$function$;
++
++-- a restauração dos módulos (20261130010000) é quem liga o sinal; num banco sem ela (só ensaio), só o gatilho muda
++DO $r04b$
++BEGIN
++  IF to_regprocedure('public.backup_modulos_antes(uuid,jsonb)') IS NOT NULL THEN
++    EXECUTE $sql$
++CREATE OR REPLACE FUNCTION public.backup_modulos_antes(p_loja uuid, p_dados jsonb)
++ RETURNS jsonb
++ LANGUAGE plpgsql
++ SET search_path TO 'public'
++AS $fn$
++BEGIN
++  -- F10-R04 · daqui ao fim da transação as linhas restauradas guardam o `updated_at` do arquivo (ver update_updated_at)
++  PERFORM set_config('mf.restauracao_carimbo', pg_current_xact_id()::text, true);
++  RETURN jsonb_build_object(
++    'crm_consentimentos', (SELECT coalesce(jsonb_agg(to_jsonb(c) ORDER BY c.id), '[]'::jsonb) FROM public.crm_consentimentos c WHERE c.user_id = p_loja),
++    'crm_contatos', (SELECT coalesce(jsonb_agg(to_jsonb(c) ORDER BY c.id), '[]'::jsonb) FROM public.crm_contatos c WHERE c.user_id = p_loja));
++END $fn$;
++$sql$;
++  END IF;
++END $r04b$;
++
++COMMENT ON FUNCTION public.update_updated_at() IS
++  'Gatilho genérico de updated_at. F10-R04: durante a restauração do backup (sinal mf.restauracao_carimbo desta transação) mantém a data do arquivo.';
 -- 
 2.43.0
 

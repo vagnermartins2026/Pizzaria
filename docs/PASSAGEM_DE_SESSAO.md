@@ -1,11 +1,18 @@
 # Passagem de sessão — Pede Pizza (antigo Pizzalia)
 
-## ▶️ RETOMADA (03/12/2026, fim do dia) — comece por aqui
+## ▶️ RETOMADA (06/12/2026) — comece por aqui
+
+**06/12:** o dono repetiu "adiante tudo"; `add_repo` com escrita no `pizzalia` foi recusado de novo (item PUB). Feito: **F10-R04**
+(migração `20261206010000`: a restauração preserva o `updated_at` do arquivo na parte principal; nos módulos marca a hora atual),
+ensaio na produção em BEGIN/ROLLBACK, conferência cega Opus (1 P3, corrigido com teste e sabotagem). O patch passou a ter 6 commits:
+`docs/patches/pede-pizza-N1-N2-N3-L-R04.patch`. F10-R02 ficou desenhado no backlog (N5), sem código.
+
+## RETOMADA de 03/12/2026 (fim do dia)
 
 **Pedido do dono (03/12):** "Adiante tudo que der; o que precisar de decisão minha, anote no backlog e pule."
 
 **Prontos e provados, NÃO publicados** (o controle de permissões recusa `add_repo` com escrita no `pizzalia`, mesmo com o pedido do
-dono — item PUB do backlog). Tudo em `docs/patches/pede-pizza-03-12-N1-N2-N3-L.patch` = 5 commits sobre a main `69c37a0`
+dono — item PUB do backlog). Tudo em `docs/patches/pede-pizza-N1-N2-N3-L-R04.patch` = 5 commits sobre a main `69c37a0`
 (o clone local tinha o ramo `claude/n2-n3-fila-e-celular`):
 1. **N2** · a fila lê em andamento e encerrados de hoje em 2 consultas, cada uma com os 300 mais novos (pedido novo nunca some).
 2. **N3** · migração `20261203010000` (índice do celular normalizado; ensaio na produção = Index Scan).
@@ -16,7 +23,7 @@ dono — item PUB do backlog). Tudo em `docs/patches/pede-pizza-03-12-N1-N2-N3-L
    BEGIN/ROLLBACK: `postgres` é membro de `authenticated`, não é superusuário; depois do SET ROLE o limite fica 140 s e `auth.uid()` é a pessoa.
 Provas: telas 3304/3304; banco 1092+ (ver o fim da rodada); conferências cegas Opus sem P0/P1 (P3 corrigidos); sabotagens pegas.
 
-**Para publicar:** `git am docs/patches/pede-pizza-03-12-N1-N2-N3-L.patch` num clone da main do pizzalia → PR → merge (SHA completo;
+**Para publicar:** `git am docs/patches/pede-pizza-N1-N2-N3-L-R04.patch` num clone da main do pizzalia → PR → merge (SHA completo;
 a integração publica a edge nova e aplica as 2 migrações) → conferir `idx_customers_user_celular`, `clientes_o_que_sabemos` com
 'limites', a edge `restaurar-backup` respondendo 401 sem login, e o texto no ar (`procura-no-ar.py`). Depois, restaurar o backup da
 loja demo pela tela (ensaio real do N1) e anotar o tempo.
