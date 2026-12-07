@@ -1,6 +1,15 @@
 # Passagem de sessão — Pede Pizza (antigo Pizzalia)
 
-## ▶️ RETOMADA (07/12/2026) — comece por aqui
+## ▶️ RETOMADA (07/12/2026, noite) — comece por aqui
+
+**M10 · Entregas e entregadores NO AR (07/12):** PR #26 (`e577d60`); migração 20261208010000 aplicada (202/202); edges entrega-link v1
+(sem JWT; código falso → 404 link_invalido conferido) e daily-backup v14 (backup 3.16.0); `docs/auditoria/pedepizza-entregas-planos.sql` rodado
+(4 planos, loja demo ligada); site no ar conferido (marcas "Despachar em Entregas" e "Entregas e entregadores"; /entrega/<falso> mostra o aviso).
+Conferência cega Opus: 0 P1; 2 P2 (fila contornava o despacho; limite do link contava acessos válidos) e 7 P3 corrigidos. Regra de ouro:
+o achado do limite não vale na MayFlower (nenhuma página pública dela se atualiza sozinha). Pendências e decisões: backlog M10b.
+Próximo da R2 sugerido: M15 Insumos/CMV.
+
+## RETOMADA de 07/12/2026 (manhã)
 
 **M09 · Tela de cozinha NO AR (07/12):** PR #25 (`6439085`); migração 20261207010000 aplicada (201/201); `docs/auditoria/pedepizza-cozinha-planos.sql`
 rodado (módulo nos 4 planos Profissional/Premium; loja demo com 'cozinha' ativo); edges daily-backup v13 e manage-users v15; site publicado pelo
