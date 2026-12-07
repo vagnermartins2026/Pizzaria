@@ -1,6 +1,14 @@
 # Passagem de sessão — Pede Pizza (antigo Pizzalia)
 
-## ▶️ RETOMADA (07/12/2026, noite) — comece por aqui
+## ▶️ RETOMADA (07/12/2026, fim da noite) — comece por aqui
+
+**M15 · Insumos, ficha técnica e CMV NO AR (07/12):** PR #27 (`f402c81`); migração 20261209010000 aplicada (203/203); edges daily-backup v15
+(backup 3.17.0) e manage-users v16; `docs/auditoria/pedepizza-insumos-planos.sql` rodado (2 planos Premium, loja demo ligada); site no ar conferido
+(marcas "só dos pedidos com baixa" e "insumo_custo_unitario_alto"). Conferência cega Opus: 1 P1 (ficha da base não se corrigia), 1 P2 ("1.500" virava
+1,5) e P3 corrigidos. Regra de ouro: nada vale na MayFlower (suspeita do cancel_sale descartada: a versão atual já trava por id). Pendências: M15b.
+Próximos sugeridos: M11 Cupons e fidelidade (R2) ou M16 Compras (fecha o ciclo do estoque).
+
+## RETOMADA de 07/12/2026 (noite)
 
 **M10 · Entregas e entregadores NO AR (07/12):** PR #26 (`e577d60`); migração 20261208010000 aplicada (202/202); edges entrega-link v1
 (sem JWT; código falso → 404 link_invalido conferido) e daily-backup v14 (backup 3.16.0); `docs/auditoria/pedepizza-entregas-planos.sql` rodado
