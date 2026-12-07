@@ -1,6 +1,12 @@
 # Passagem de sessão — Pede Pizza (antigo Pizzalia)
 
-## ▶️ RETOMADA (06/12/2026) — comece por aqui
+## ▶️ RETOMADA (07/12/2026) — comece por aqui
+
+**M09 · Tela de cozinha NO AR (07/12):** PR #25 (`6439085`); migração 20261207010000 aplicada (201/201); `docs/auditoria/pedepizza-cozinha-planos.sql`
+rodado (módulo nos 4 planos Profissional/Premium; loja demo com 'cozinha' ativo); edges daily-backup v13 e manage-users v15; site publicado pelo
+conector desta vez (`index-DsyCNTrG`). Pendências: backlog M09b. Próximos da R2 sugeridos: M10 Entregadores, M15 Insumos/CMV.
+
+## RETOMADA de 06/12/2026
 
 **PUBLICADO em 06/12:** PR #24 juntado (`36aa80e`); 3 migrações aplicadas (200/200); edge `restaurar-backup` v1 (verify_jwt, 401 sem
 login); site publicado pelo dono no Lovable (o `deploy_project` pelo conector não pegou duas vezes) — no ar `index-CQSWv-pi` com
